@@ -79,12 +79,7 @@ legend {
 
 .size [type='number'] {
   width: 4.6rem;
-  min-height: 44px;
   padding: 0 0.5rem;
-  border: 1.5px solid var(--control-line);
-  border-radius: 14px;
-  background: transparent;
-  font-weight: 700;
 }
 
 .sides {
@@ -106,6 +101,7 @@ legend {
   border-radius: 10px;
   font-weight: 600;
   line-height: 1.25;
+  transition: background-color 0.2s, color 0.2s;
 }
 
 .side:has(:checked) {
@@ -121,25 +117,4 @@ legend {
 
 .side__price:empty {
   display: none;
-}
-
-.extra {
-  display: grid;
-  min-height: 48px;
-  grid-template-columns: auto 1fr auto;
-  align-items: center;
-  gap: 0.75rem;
-  border-bottom: 1px solid var(--line);
-}
-
-.extra input {
-  width: 22px;
-  height: 22px;
-  margin: 0;
-  accent-color: var(--action);
-}
-
-.extra__price {
-  color: var(--muted);
-  font-variant-numeric: tabular-nums;
 }

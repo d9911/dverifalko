@@ -1,5 +1,5 @@
 import { HOUSES } from './palettes.js';
-import { paintScene } from './picture.js';
+import { paintSnapshot, takeSnapshot } from './picture.js';
 import { RESIDENTS } from './residents.js';
 
 const VIEW = { width: 320, height: 400, floor: 330 };
@@ -65,10 +65,29 @@ const umbrella = (x) => `<g transform="translate(${x} 0)">
   <path class="stand" d="M-11-34h22l-3 34H-8z"/><path class="cloth" d="M-3-34l-3-44c0-4 12-4 12 0l-3 44z"/>
   <path class="stick" d="M0-80v-12c0-8 10-8 10-1"/></g>`;
 
+/** Sizes in millimetres on dark labels, so they are readable on every wall. The width takes the place of the lamp. */
+function drawSizes({ width: w, height: h, sizes }, toHandle) {
+  const x = toHandle * (w / 2 + FRAME + 27);
+  const y = -h - FRAME - 16;
+  const label = (cx, cy, text, turn = '') => {
+    const half = text.length * 2.9 + 5;
+    return `<g transform="translate(${cx} ${cy})${turn}"><rect class="size-label" x="${-half}" y="-7.5" width="${2 * half}" height="15" rx="5"/>
+      <text class="size-text" y="3.6" text-anchor="middle" font-size="10" font-weight="700" font-family="Onest, Arial, sans-serif">${text}</text></g>`;
+  };
+  return `<path class="size-line" d="M${x - 4} 0h8M${x} 0V${-h}M${x - 4} ${-h}h8M${-w / 2} ${y - 4}v8M${-w / 2} ${y}H${w / 2}M${w / 2} ${y - 4}v8"/>
+    ${label(x, -h / 2, sizes.height, ' rotate(-90)')}${label(0, y, sizes.width)}`;
+}
+
+/** The second leaf of a wide door has no lock and no handle. */
+function drawSecondLeaf(door, width, center) {
+  return `<g transform="translate(${center} 0)">${drawSurface({ ...door, width })}<path class="seam" d="M${-width / 2} ${-door.height}V0M${width / 2} ${-door.height}V0"/></g>`;
+}
+
 function drawSide(door, side, isInside, resident) {
   const { width: w, height: h, extras } = door;
   const toHandle = side === 'left' ? -1 : 1;
   const hingeX = (-toHandle * w) / 2;
+  const mainWidth = w * (door.mainLeaf ?? 1);
   const nearFrame = w / 2 + FRAME;
   const bellX = toHandle * (nearFrame + 11);
   const bellY = -Math.min(118, h * 0.62);
@@ -77,7 +96,7 @@ function drawSide(door, side, isInside, resident) {
       <rect class="dado" x="${-FAR}" y="-58" width="${2 * FAR}" height="58"/>
       <rect class="dado__edge" x="${-FAR}" y="-62" width="${2 * FAR}" height="5"/>
       <rect class="ground" x="${-FAR}" y="0" width="${2 * FAR}" height="${FAR}"/>
-      ${isInside ? '' : `<path class="light" d="M${-w / 2 - 34} 0L-9 ${-h - 22}h18L${w / 2 + 34} 0z"/>`}
+      ${isInside || door.sizes ? '' : `<path class="light" d="M${-w / 2 - 34} 0L-9 ${-h - 22}h18L${w / 2 + 34} 0z"/>`}
       <path class="shade" d="M${nearFrame - 4} ${-h - FRAME + 5}q12 3 12 12V0h-12z"/>
       <path class="frame" d="M${-nearFrame} 0V${-h}q0 ${-FRAME} ${FRAME} ${-FRAME}H${w / 2}q${FRAME} 0 ${FRAME} ${FRAME}V0z"/>
       <g clip-path="url(#${isInside ? 'in' : 'out'}-way)">
@@ -86,11 +105,13 @@ function drawSide(door, side, isInside, resident) {
         ${isInside ? `<circle class="sun" cx="${toHandle * w * 0.18}" cy="${-h * 0.72}" r="11"/>` : `<g transform="translate(${toHandle * w * 0.14} -3)"><g class="resident">${resident}</g></g>`}
       </g>
       <clipPath id="${isInside ? 'in' : 'out'}-way"><rect x="${-w / 2}" y="${-h}" width="${w}" height="${h}"/></clipPath>
-      <g transform="translate(${hingeX} 0)"><g class="leaf leaf--${side}"><g transform="translate(${-hingeX} 0)">${drawLeaf(door, side, isInside)}</g></g></g>
+      ${mainWidth < w ? drawSecondLeaf(door, w - mainWidth, (toHandle * mainWidth) / 2) : ''}
+      <g transform="translate(${hingeX} 0)"><g class="leaf leaf--${side}"><g transform="translate(${(toHandle * mainWidth) / 2} 0)">${drawLeaf({ ...door, width: mainWidth }, side, isInside)}</g></g></g>
       ${isInside ? `<path class="rug" d="M${-w / 2 - 6} 6h${w + 12}l12 16H${-w / 2 - 18}z"/>` : `<rect class="step" x="${-nearFrame - 6}" y="0" width="${2 * nearFrame + 12}" height="9" rx="3"/>`}
-      ${isInside ? '' : `<path class="lamp" d="M-10 ${-h - 22}h20l-5-11H-5z"/><rect class="lamp" x="-1.5" y="${-h - 40}" width="3" height="9"/><circle class="bulb" cx="0" cy="${-h - 21}" r="4.5"/>`}
+      ${isInside || door.sizes ? '' : `<path class="lamp" d="M-10 ${-h - 22}h20l-5-11H-5z"/><rect class="lamp" x="-1.5" y="${-h - 40}" width="3" height="9"/><circle class="bulb" cx="0" cy="${-h - 21}" r="4.5"/>`}
       ${!isInside && extras.includes('doorbell') ? `<rect class="bell" x="${bellX - 5}" y="${bellY - 9}" width="10" height="18" rx="3"/><circle class="metal" cx="${bellX}" cy="${bellY}" r="3"/>` : ''}
       ${isInside ? umbrella(-toHandle * (nearFrame + 22)) : pot(-toHandle * (nearFrame + 20))}
+      ${!isInside && door.sizes ? drawSizes(door, toHandle) : ''}
     </g>`;
 }
 
@@ -125,7 +146,7 @@ export function createScene({ root, onKnock }) {
       outside.setAttribute('aria-label', look.labels.outside);
       inside.setAttribute('aria-label', look.labels.inside);
       // Only a new shape needs a new drawing; colours change smoothly in CSS.
-      const nextShape = JSON.stringify([door.width, door.height, door.opening, door.extras, door.model]);
+      const nextShape = JSON.stringify([door.width, door.height, door.opening, door.extras, door.model, door.mainLeaf, door.sizes]);
       if (nextShape === shape) return;
       shape = nextShape;
       draw();
@@ -139,8 +160,9 @@ export function createScene({ root, onKnock }) {
       root.classList.add('is-knocked');
     },
     open: () => root.classList.add('is-open'),
-    /** Both sides of the closed door on one canvas. */
-    picture: (height) => paintScene([outside, inside], VIEW, height),
+    /** Both sides of the closed door as they are now; `paint` turns the result into a canvas. */
+    snapshot: () => takeSnapshot([outside, inside]),
+    paint: (snapshot, height) => paintSnapshot(snapshot, VIEW, height),
     close: () => root.classList.remove('is-open', 'is-knocked'),
   };
 }

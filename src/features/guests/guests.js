@@ -24,8 +24,8 @@ export function createGuests({ root, residents, translate }) {
       item.classList.toggle('is-last', name === last);
       item.firstElementChild.setAttribute('aria-label', translate(isMet ? `guest_${name}` : 'guest_unknown'));
     }
-    root.querySelector('[data-guests-count]').textContent = translate('guests_count').replace('{met}', met.length).replace('{all}', names.length);
-    const news = last ? translate('guest_opened').replace('{name}', translate(`guest_${last}`).toLowerCase()) + (met.length === names.length ? ` ${translate('guests_all')}` : '') : '';
+    root.querySelector('[data-guests-count]').textContent = translate('guests_count', { met: met.length, all: names.length });
+    const news = last ? translate('guest_opened', { name: translate(`guest_${last}`).toLowerCase() }) + (met.length === names.length ? ` ${translate('guests_all')}` : '') : '';
     // The same words again would be read aloud again.
     if (status.textContent !== news) status.textContent = news;
   }

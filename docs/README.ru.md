@@ -10,11 +10,11 @@
 
 <img alt="Без сервера" src="https://img.shields.io/badge/%D0%91%D0%B5%D0%B7%20%D1%81%D0%B5%D1%80%D0%B2%D0%B5%D1%80%D0%B0-0B6B3F?style=for-the-badge"> <img alt="Без библиотек" src="https://img.shields.io/badge/%D0%91%D0%B5%D0%B7%20%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA-55685C?style=for-the-badge"> <img alt="Без сборки" src="https://img.shields.io/badge/%D0%91%D0%B5%D0%B7%20%D1%81%D0%B1%D0%BE%D1%80%D0%BA%D0%B8-55685C?style=for-the-badge"> <img alt="PDF в браузере" src="https://img.shields.io/badge/PDF%20%D0%B2%20%D0%B1%D1%80%D0%B0%D1%83%D0%B7%D0%B5%D1%80%D0%B5-B8436B?style=for-the-badge"> <img alt="3 языка" src="https://img.shields.io/badge/3%20%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0-3557B0?style=for-the-badge">
 
-**Как ваша дверь выглядит с улицы и из комнаты? Соберите её, постучите и узнайте, кто откроет. 🚪**
+**Как ваша дверь выглядит с улицы и из комнаты? Соберите её, постучите и узнайте, кто откроет. А потом включите калькулятор и посчитайте настоящие. 🚪**
 
 <a href="https://doors.d9911.org/"><img alt="Открыть сайт" src="https://img.shields.io/badge/%D0%9E%D1%82%D0%BA%D1%80%D1%8B%D1%82%D1%8C%20%D1%81%D0%B0%D0%B9%D1%82-1B3FAE?style=for-the-badge"></a> <a href="https://github.com/d9911/dverifalko/releases/latest"><img alt="Скачать" src="https://img.shields.io/badge/%D0%A1%D0%BA%D0%B0%D1%87%D0%B0%D1%82%D1%8C-181717?style=for-the-badge&amp;logo=github&amp;logoColor=white"></a>
 
-<a href="#что-умеет">Возможности</a> · <a href="#цена">Цена</a> · <a href="#запуск-у-себя">Запуск</a> · <a href="CHANGELOG.md">Журнал версий</a> · <a href="https://d9911.org/">Сайт автора</a>
+<a href="#что-умеет">Возможности</a> · <a href="#калькулятор">Калькулятор</a> · <a href="#запуск-у-себя">Запуск</a> · <a href="CHANGELOG.md">Журнал версий</a> · <a href="https://d9911.org/">Сайт автора</a>
 
 [![Release](https://img.shields.io/github/v/release/d9911/dverifalko?label=release&color=1b3fae)](https://github.com/d9911/dverifalko/releases/latest) [![Check](https://github.com/d9911/dverifalko/actions/workflows/check.yml/badge.svg)](https://github.com/d9911/dverifalko/actions/workflows/check.yml) [![Last commit](https://img.shields.io/github/last-commit/d9911/dverifalko?color=2b8f8a)](https://github.com/d9911/dverifalko/commits) [![Stars](https://img.shields.io/github/stars/d9911/dverifalko?style=flat&color=f4b740)](https://github.com/d9911/dverifalko/stargazers)
 
@@ -38,7 +38,7 @@
 </tr>
 <tr>
 <td width="33%" valign="top"><h3>📐 Настоящий масштаб</h3>от 50 × 100 до 300 × 300 см; цветок и зонт показывают реальный размер</td>
-<td width="33%" valign="top"><h3>💰 Цена сразу</h3>видна каждая часть, в итоге ничего не спрятано</td>
+<td width="33%" valign="top"><h3>🧮 Настоящий калькулятор</h3>смета до 20 дверей по вашему прайсу, с работами, скидкой и НДС</td>
 <td width="33%" valign="top"><h3>📄 PDF</h3>рисунок двери, все параметры, итог, дилерская цена и ссылка обратно</td>
 </tr>
 <tr>
@@ -47,6 +47,26 @@
 <td width="33%" valign="top"><h3>🌙 День и ночь</h3>ночью загорается лампа над дверью; есть версия для телефона и управление с клавиатуры</td>
 </tr>
 </table>
+
+## Калькулятор
+
+Переключите страницу с **«Игры»** на **«Калькулятор»** и посчитайте настоящие двери: по размерам проёма, со своими ценами и всеми работами.
+
+<img src="calculator.png" width="100%" alt="Калькулятор: три двери в смете, размеры на рисунке">
+
+| Что считается | Как |
+|---|---|
+| 📏 Размер | проём 900 × 2100 мм минус зазор даёт блок 880 × 2090 мм; можно ввести и сам блок |
+| 🚪 Дверь | стальная, деревянная или стеклянная, по квадратным метрам; одна, полторы или две створки |
+| 🖼️ Коробка и наличники | по погонным метрам; толстая стена добавляет добор |
+| 🎨 Отделка | покраска, плёнка или шпон, отдельно снаружи и изнутри |
+| 🔩 Аксессуары | замок, набор ручек, глазок, звонок и петли |
+| 🛠️ Работы | замер, доставка, подъём без лифта, демонтаж, установка |
+| 🧾 Итог | до 20 разных дверей, потом скидка, потом НДС |
+
+**Стартовые цены примерные.** Впишите свои в разделе *«Мой прайс»*: они хранятся в вашем браузере и попадают в ссылку на смету, когда вы ей делитесь. Результат: PDF со страницей на каждую дверь, таблица для Excel, текст или ссылка.
+
+<img src="estimate.png" width="100%" alt="PDF сметы: сводка и страница двери">
 
 ## Экраны
 
@@ -80,7 +100,7 @@
 
 Постучите или позвоните, если у двери есть звонок. Незнакомцы видны силуэтами, пока не откроют; за первые шесть стуков придут шесть разных жильцов.
 
-## Цена
+## Цена в игре
 
 <img src="infographics/price.ru.svg" width="100%" alt="Дверь 5000, размер 548, стекло 2500, замок 3000, глазок 500, звонок 1800, петли 2000: итого 15 348 рублей">
 
@@ -91,7 +111,7 @@
 | 🗝️ Набор ручек | 4 000 ₽ | 👁️ Глазок | 500 ₽ |
 | 🔔 Дверной звонок | 1 800 ₽ | 🔩 Петли | 2 000 ₽ |
 
-Формула: `5000 + (ширина + 2 × 30 + 10 + 2 × 20) + (высота + 20 + 2 × 30) × 1,2 + вид полотна + аксессуары`, округление до рубля. Дилерская цена равна 85% итога и видна только в PDF. Цены учебные. Правила лежат в [door.js](../src/features/configurator/domain/door.js).
+Формула: `5000 + (ширина + 2 × 30 + 10 + 2 × 20) + (высота + 20 + 2 × 30) × 1,2 + вид полотна + аксессуары`, округление до рубля. Дилерская цена равна 85% итога и видна только в PDF. Это цена игры; калькулятор считает по вашему прайсу. Правила лежат в [door.js](../src/features/configurator/domain/door.js).
 
 ## Как это работает
 
@@ -107,6 +127,10 @@ flowchart LR
   F --> G["Скачать"]
   F --> H["Отправить в приложение"]
   E --> I["Открыть позже"]
+  J["Проёмы и работы"] --> K["Смета"]
+  L["Ваш прайс"] --> K
+  K --> F
+  K --> M["Таблица для Excel"]
 ```
 
 Всё происходит в браузере. Дверь записана в адресе после знака `#`, поэтому на сервер она не попадает.
@@ -125,14 +149,14 @@ npm run dev
 |---|---|
 | `npm run dev` | сайт с рабочими заголовками |
 | `npm run check` | синтаксис и ссылки на файлы |
-| `npm test` | правила цены, ссылки, файла PDF, жильцов и сохранённых дверей |
+| `npm test` | правила цены, ссылки, файла PDF, жильцов, сохранённых дверей и сметы |
 | `python3 -m http.server 8000` | простой запуск без Node.js: откройте http://localhost:8000 |
 
 ## Технологии
 
 | Технология | Что делает здесь | Где |
 |---|---|---|
-| <img alt="JavaScript" src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&amp;logo=javascript&amp;logoColor=black"> | ES-модули без фреймворка; функции соединяет один файл | [src/app/main.js](../src/app/main.js) |
+| <img alt="JavaScript" src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&amp;logo=javascript&amp;logoColor=black"> | ES-модули без фреймворка; функции соединяет одна папка | [src/app](../src/app) |
 | <img alt="SVG" src="https://img.shields.io/badge/SVG-B36B00?style=for-the-badge&amp;logo=svg&amp;logoColor=white"> | обе стороны двери, нарисованные в сантиметрах | [src/features/door-scene](../src/features/door-scene) |
 | <img alt="CSS" src="https://img.shields.io/badge/CSS-663399?style=for-the-badge&amp;logo=css&amp;logoColor=white"> | цвета дома через переменные и `color-mix()` | [src/app/styles](../src/app/styles) |
 | <img alt="Canvas" src="https://img.shields.io/badge/Canvas-2B8F8A?style=for-the-badge"> | превращает рисунок в картинку для PDF | [src/features/door-scene/picture.js](../src/features/door-scene/picture.js) |
@@ -149,6 +173,8 @@ npm run dev
 ```text
 src/
   app/                      точка входа, которая соединяет функции, общие стили
+  features/mode/            переключатель между игрой и калькулятором
+  features/calculator/      смета, прайс, ссылка и таблица: domain → ui
   features/configurator/    варианты, цена и ссылка двери: domain → ui
   features/door-scene/      рисунок улицы и комнаты, жильцы, цвета
   features/guests/          жильцы, с которыми вы знакомы
@@ -159,13 +185,13 @@ src/
   features/language/        переводы: русский, английский, испанский
   features/theme/           день и ночь
   features/design-prompt/   описание дизайна
-  shared/                   память браузера
+  shared/                   память браузера, выпадающий список, переключатели, копирование и файлы
   fonts/, img/              шрифты с лицензиями, иконки
 docs/                       картинки, журнал версий, переводы этой страницы, архив
 .github/                    проверки и релизы
 ```
 
-Функции не импортируют друг друга, их соединяет `src/app/main.js`. В `docs/archive/` лежит первая версия 2023 года, она не публикуется.
+Функции не импортируют друг друга, их соединяют файлы `src/app/`. В `docs/archive/` лежит первая версия 2023 года, она не публикуется.
 
 </details>
 
@@ -176,7 +202,7 @@ flowchart LR
   A["Push в master"] --> B["Проверка и тесты"]
   A --> C["Cloudflare: doors.d9911.org"]
   A -.-> D["GitHub Pages, если включён"]
-  E["Тег v1.0.0"] --> F["Проверка и тесты"] --> G["Релиз с описанием и архивом"]
+  E["Тег v1.1.0"] --> F["Проверка и тесты"] --> G["Релиз с описанием и архивом"]
 ```
 
 - **Cloudflare**: основной адрес. Настройки и адрес записаны в `wrangler.jsonc`, список публикуемых файлов в `.assetsignore`. Команда публикации `npx wrangler deploy`.
@@ -185,7 +211,8 @@ flowchart LR
 
 ## Полезно знать
 
-- Цены учебные, это не предложение магазина.
+- Цены в игре учебные, а в калькуляторе примерные; это не предложение магазина.
+- Калькулятор не заменяет замерщика: проверьте проём перед заказом.
 - Страница в PDF — это картинка, поэтому текст в ней не выделяется. Ссылка работает.
 - Сохранённые двери живут в одном браузере и пропадут, если очистить его данные.
 - Кнопка «Отправить PDF» видна только там, где браузер умеет делиться файлами.

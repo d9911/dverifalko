@@ -10,11 +10,11 @@
 
 <img alt="Sin servidor" src="https://img.shields.io/badge/Sin%20servidor-0B6B3F?style=for-the-badge"> <img alt="Sin bibliotecas" src="https://img.shields.io/badge/Sin%20bibliotecas-55685C?style=for-the-badge"> <img alt="Sin compilación" src="https://img.shields.io/badge/Sin%20compilaci%C3%B3n-55685C?style=for-the-badge"> <img alt="PDF en el navegador" src="https://img.shields.io/badge/PDF%20en%20el%20navegador-B8436B?style=for-the-badge"> <img alt="3 idiomas" src="https://img.shields.io/badge/3%20idiomas-3557B0?style=for-the-badge">
 
-**¿Cómo se ve tu puerta desde la calle y desde la habitación? Créala, llama y mira quién abre. 🚪**
+**¿Cómo se ve tu puerta desde la calle y desde la habitación? Créala, llama y mira quién abre. Después pasa a la calculadora y calcula las de verdad. 🚪**
 
 <a href="https://doors.d9911.org/"><img alt="Abrir el sitio" src="https://img.shields.io/badge/Abrir%20el%20sitio-1B3FAE?style=for-the-badge"></a> <a href="https://github.com/d9911/dverifalko/releases/latest"><img alt="Descargar" src="https://img.shields.io/badge/Descargar-181717?style=for-the-badge&amp;logo=github&amp;logoColor=white"></a>
 
-<a href="#qué-puede-hacer">Funciones</a> · <a href="#el-precio">Precio</a> · <a href="#ejecutar-en-local">Ejecutar</a> · <a href="CHANGELOG.md">Cambios</a> · <a href="https://d9911.org/">Sitio del autor</a>
+<a href="#qué-puede-hacer">Funciones</a> · <a href="#la-calculadora">Calculadora</a> · <a href="#ejecutar-en-local">Ejecutar</a> · <a href="CHANGELOG.md">Cambios</a> · <a href="https://d9911.org/">Sitio del autor</a>
 
 [![Release](https://img.shields.io/github/v/release/d9911/dverifalko?label=release&color=1b3fae)](https://github.com/d9911/dverifalko/releases/latest) [![Check](https://github.com/d9911/dverifalko/actions/workflows/check.yml/badge.svg)](https://github.com/d9911/dverifalko/actions/workflows/check.yml) [![Last commit](https://img.shields.io/github/last-commit/d9911/dverifalko?color=2b8f8a)](https://github.com/d9911/dverifalko/commits) [![Stars](https://img.shields.io/github/stars/d9911/dverifalko?style=flat&color=f4b740)](https://github.com/d9911/dverifalko/stargazers)
 
@@ -38,7 +38,7 @@ De dónde salen 1,7 mil millones: 6 colores de hoja × 5 marcos × 6 manijas × 
 </tr>
 <tr>
 <td width="33%" valign="top"><h3>📐 Escala real</h3>de 50 × 100 a 300 × 300 cm; la planta y el paraguas muestran el tamaño</td>
-<td width="33%" valign="top"><h3>💰 Precio al instante</h3>se ve cada parte, nada se esconde en el total</td>
+<td width="33%" valign="top"><h3>🧮 Calculadora de verdad</h3>un presupuesto de hasta 20 puertas con tus precios, trabajos, descuento e IVA</td>
 <td width="33%" valign="top"><h3>📄 PDF</h3>el dibujo de la puerta, las opciones, el total, el precio para distribuidores y un enlace</td>
 </tr>
 <tr>
@@ -47,6 +47,26 @@ De dónde salen 1,7 mil millones: 6 colores de hoja × 5 marcos × 6 manijas × 
 <td width="33%" valign="top"><h3>🌙 Día y noche</h3>de noche se enciende la lámpara; hay versión para teléfono y control con teclado</td>
 </tr>
 </table>
+
+## La calculadora
+
+Cambia la página de **Juego** a **Calculadora** y calcula puertas reales: por el tamaño del hueco, con tus precios y todos los trabajos.
+
+<img src="calculator.png" width="100%" alt="La calculadora: tres puertas en el presupuesto, medidas en el dibujo">
+
+| Qué se calcula | Cómo |
+|---|---|
+| 📏 Tamaño | un hueco de 900 × 2100 mm menos la holgura da un bloque de 880 × 2090 mm; también puedes escribir el bloque |
+| 🚪 Puerta | de acero, madera o cristal, por metros cuadrados; una hoja, hoja y media o dos |
+| 🖼️ Marco y tapajuntas | por metros lineales; un muro grueso añade un suplemento |
+| 🎨 Acabado | pintura, lámina o chapa, por separado fuera y dentro |
+| 🔩 Accesorios | cerradura, juego de manijas, mirilla, timbre y bisagras |
+| 🛠️ Trabajos | medición, entrega, subida sin ascensor, retirada, instalación |
+| 🧾 Total | hasta 20 puertas distintas, luego el descuento, luego el IVA |
+
+**Los precios iniciales son de ejemplo.** Escribe los tuyos en *Mis precios*: se guardan en tu navegador y van en el enlace del presupuesto cuando lo compartes. El resultado: un PDF con una página por puerta, una tabla para Excel, un texto o un enlace.
+
+<img src="estimate.png" width="100%" alt="El PDF del presupuesto: un resumen y la página de una puerta">
 
 ## Pantallas
 
@@ -80,7 +100,7 @@ Cada color de la puerta tiene su calle y su habitación:
 
 Llama, o toca el timbre si la puerta lo tiene. Los desconocidos son siluetas hasta que abren; las seis primeras llamadas traen a seis vecinos distintos.
 
-## El precio
+## El precio en el juego
 
 <img src="infographics/price.es.svg" width="100%" alt="Puerta 5000, tamaño 548, cristal 2500, cerradura 3000, mirilla 500, timbre 1800, bisagras 2000: total 15.348 rublos">
 
@@ -91,7 +111,7 @@ Llama, o toca el timbre si la puerta lo tiene. Los desconocidos son siluetas has
 | 🗝️ Juego de manijas | 4.000 ₽ | 👁️ Mirilla | 500 ₽ |
 | 🔔 Timbre | 1.800 ₽ | 🔩 Bisagras | 2.000 ₽ |
 
-La fórmula: `5000 + (ancho + 2 × 30 + 10 + 2 × 20) + (alto + 20 + 2 × 30) × 1,2 + estilo + accesorios`, redondeada al rublo. El precio para distribuidores es el 85% del total y solo aparece en el PDF. Los precios son de práctica. Las reglas están en [door.js](../src/features/configurator/domain/door.js).
+La fórmula: `5000 + (ancho + 2 × 30 + 10 + 2 × 20) + (alto + 20 + 2 × 30) × 1,2 + estilo + accesorios`, redondeada al rublo. El precio para distribuidores es el 85% del total y solo aparece en el PDF. Es el precio del juego; la calculadora usa tus precios. Las reglas están en [door.js](../src/features/configurator/domain/door.js).
 
 ## Cómo funciona
 
@@ -107,6 +127,10 @@ flowchart LR
   F --> G["Descargar"]
   F --> H["Enviar a una aplicación"]
   E --> I["Abrirla más tarde"]
+  J["Huecos y trabajos"] --> K["Presupuesto"]
+  L["Tus precios"] --> K
+  K --> F
+  K --> M["Tabla para Excel"]
 ```
 
 Todo ocurre en el navegador. La puerta se escribe en la dirección después de `#`, por eso nunca llega a un servidor.
@@ -125,14 +149,14 @@ npm run dev
 |---|---|
 | `npm run dev` | el sitio con las cabeceras de producción |
 | `npm run check` | sintaxis y referencias a archivos |
-| `npm test` | reglas del precio, del enlace, del archivo PDF, de los vecinos y de las puertas guardadas |
+| `npm test` | reglas del precio, del enlace, del archivo PDF, de los vecinos, de las puertas guardadas y del presupuesto |
 | `python3 -m http.server 8000` | inicio simple sin Node.js: abre http://localhost:8000 |
 
 ## Tecnologías
 
 | Tecnología | Qué hace aquí | Dónde |
 |---|---|---|
-| <img alt="JavaScript" src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&amp;logo=javascript&amp;logoColor=black"> | módulos ES sin framework; un archivo conecta las funciones | [src/app/main.js](../src/app/main.js) |
+| <img alt="JavaScript" src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&amp;logo=javascript&amp;logoColor=black"> | módulos ES sin framework; una carpeta conecta las funciones | [src/app](../src/app) |
 | <img alt="SVG" src="https://img.shields.io/badge/SVG-B36B00?style=for-the-badge&amp;logo=svg&amp;logoColor=white"> | los dos lados de la puerta, dibujados en centímetros | [src/features/door-scene](../src/features/door-scene) |
 | <img alt="CSS" src="https://img.shields.io/badge/CSS-663399?style=for-the-badge&amp;logo=css&amp;logoColor=white"> | colores de la casa con variables y `color-mix()` | [src/app/styles](../src/app/styles) |
 | <img alt="Canvas" src="https://img.shields.io/badge/Canvas-2B8F8A?style=for-the-badge"> | convierte el dibujo en una imagen para el PDF | [src/features/door-scene/picture.js](../src/features/door-scene/picture.js) |
@@ -149,6 +173,8 @@ npm run dev
 ```text
 src/
   app/                      punto de entrada que conecta las funciones, estilos globales
+  features/mode/            cambio entre el juego y la calculadora
+  features/calculator/      presupuesto, precios, enlace y tabla: domain → ui
   features/configurator/    opciones, precio y enlace de la puerta: domain → ui
   features/door-scene/      dibujo de la calle y la habitación, vecinos, colores
   features/guests/          vecinos que ya conoces
@@ -159,13 +185,13 @@ src/
   features/language/        traducciones: ruso, inglés, español
   features/theme/           día y noche
   features/design-prompt/   descripción del diseño
-  shared/                   memoria del navegador
+  shared/                   memoria del navegador, lista desplegable, interruptores, copia y archivos
   fonts/, img/              fuentes con sus licencias, iconos
 docs/                       imágenes, cambios, traducciones de esta página, archivo
 .github/                    comprobaciones y versiones
 ```
 
-Las funciones no se importan entre sí; las conecta `src/app/main.js`. `docs/archive/` guarda la primera versión de 2023; no se publica.
+Las funciones no se importan entre sí; las conectan los archivos de `src/app/`. `docs/archive/` guarda la primera versión de 2023; no se publica.
 
 </details>
 
@@ -176,7 +202,7 @@ flowchart LR
   A["Push a master"] --> B["Comprobación y pruebas"]
   A --> C["Cloudflare: doors.d9911.org"]
   A -.-> D["GitHub Pages, si está activado"]
-  E["Etiqueta v1.0.0"] --> F["Comprobación y pruebas"] --> G["Versión con notas y archivo"]
+  E["Etiqueta v1.1.0"] --> F["Comprobación y pruebas"] --> G["Versión con notas y archivo"]
 ```
 
 - **Cloudflare** es la dirección principal. `wrangler.jsonc` guarda los ajustes y la dirección, `.assetsignore` indica qué se publica. El comando es `npx wrangler deploy`.
@@ -185,7 +211,8 @@ flowchart LR
 
 ## Conviene saber
 
-- Los precios son de práctica; no es una oferta de tienda.
+- Los precios del juego son de práctica y los de la calculadora, de ejemplo; no es una oferta de tienda.
+- La calculadora no sustituye al medidor: comprueba el hueco antes de pedir.
 - La página del PDF es una imagen, así que su texto no se puede seleccionar. El enlace funciona.
 - Las puertas guardadas viven en un navegador y desaparecen si borras sus datos.
 - El botón «Enviar PDF» solo aparece donde el navegador puede compartir archivos.

@@ -14,8 +14,44 @@
   display: flex;
   width: 100%;
   flex-wrap: wrap;
+  align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
+}
+
+.settings .dropdown {
+  min-width: 9rem;
+}
+
+.settings > label {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 600;
+}
+
+/* The moon: a round handle with a bite taken out of it. */
+#theme:checked::before {
+  background: transparent;
+  box-shadow: inset -6px -3px 0 1px var(--action-ink);
+}
+
+.workshop .mode {
+  width: 100%;
+  max-width: none;
+  border-radius: 18px;
+}
+
+.mode .side {
+  min-height: 52px;
+  border-radius: 14px;
+  font-size: 1.0625rem;
+}
+
+.mode .side:has(:checked) {
+  background: var(--action);
+  color: var(--action-ink);
 }
 
 .intro {
@@ -38,7 +74,6 @@
 .workshop section {
   width: 100%;
 }
-
 
 .footer {
   display: grid;
@@ -102,6 +137,10 @@
     border-radius: 28px 0 0 28px;
     background: var(--surface);
   }
+
+  [data-mode='calculator'] .house {
+    grid-template-columns: minmax(0, 1fr) clamp(27rem, 46vw, 44rem);
+  }
 }
 
 @media print {
@@ -110,6 +149,10 @@
   }
 
   .settings,
+  .mode,
+  .calculator > form,
+  .price-list,
+  .estimate-actions,
   .intro,
   #surprise,
   #door-form,

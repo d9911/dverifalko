@@ -4,13 +4,15 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Тук-тук: конструктор дверей</title>
-    <meta name="description" content="Соберите дверь: цвет, размер, ручка и аксессуары. Посмотрите на неё снаружи и изнутри, узнайте цену и скачайте PDF." />
+    <meta name="description" content="Соберите дверь: цвет, размер, ручка и аксессуары. Посмотрите на неё снаружи и изнутри, узнайте цену. Калькулятор считает двери по размерам проёма и вашему прайсу." />
     <link rel="stylesheet" href="src/fonts/fonts.css" />
     <link rel="stylesheet" href="src/app/styles/tokens.css" />
     <link rel="stylesheet" href="src/app/styles/base.css" />
     <link rel="stylesheet" href="src/app/styles/layout.css" />
+    <link rel="stylesheet" href="src/shared/ui/controls.css" />
     <link rel="stylesheet" href="src/features/door-scene/scene.css" />
     <link rel="stylesheet" href="src/features/configurator/ui/form.css" />
+    <link rel="stylesheet" href="src/features/calculator/ui/calculator.css" />
     <link rel="stylesheet" href="src/features/guests/guests.css" />
     <link rel="stylesheet" href="src/features/order/order.css" />
     <link rel="stylesheet" href="src/features/saved/saved.css" />
@@ -36,7 +38,7 @@
         "name": "Тук-тук",
         "alternateName": "Knock Knock",
         "url": "https://doors.d9911.org/",
-        "description": "Конструктор дверей: цвет, размер, ручка, аксессуары и цена.",
+        "description": "Конструктор и калькулятор дверей: внешний вид, размеры, отделка, работы и смета.",
         "applicationCategory": "DesignApplication",
         "operatingSystem": "Any",
         "browserRequirements": "Requires JavaScript.",
@@ -61,29 +63,76 @@
           <svg data-side="inside" role="img"></svg>
           <p class="wall__name" data-i18n="inside">Изнутри</p>
         </div>
-        <button class="button button--main knock" id="knock" type="button"></button>
+        <button class="button button--main knock" id="knock" type="button" data-only="game"></button>
       </div>
 
       <div class="workshop">
         <div class="settings">
-          <label><span class="sr-only" data-i18n="language">Язык</span>
-            <select class="button" id="language">
-              <option value="ru">Русский</option>
-              <option value="en">English</option>
-              <option value="es">Español</option>
-            </select>
-          </label>
-          <button class="button" id="theme" type="button"></button>
+          <span class="sr-only" id="language-caption" data-i18n="language">Язык</span>
+          <div id="language"></div>
+          <label><span data-i18n="night">Ночь</span> <input class="switch" id="theme" type="checkbox" role="switch" /></label>
         </div>
 
-        <p class="intro" data-i18n="intro">Соберите дверь, посмотрите на неё с обеих сторон и узнайте цену.</p>
-        <noscript><p data-i18n="noscript">Для конструктора нужен JavaScript.</p></noscript>
-        <button class="button" id="surprise" type="button" data-i18n="surprise">Случайная дверь</button>
+        <fieldset class="sides mode" id="mode">
+          <legend class="sr-only" data-i18n="mode">Режим</legend>
+          <label class="side"><input type="radio" name="mode" value="game" checked /> <span data-i18n="mode_game">Игра</span></label>
+          <label class="side"><input type="radio" name="mode" value="calculator" /> <span data-i18n="mode_calculator">Калькулятор</span></label>
+        </fieldset>
 
-        <section class="guests" aria-labelledby="guests-title">
+        <p class="intro" data-only="game" data-i18n="intro">Соберите дверь, посмотрите на неё с обеих сторон и узнайте цену.</p>
+        <p class="intro" data-only="calculator" data-i18n="intro_calculator" hidden>Посчитайте двери по размерам проёма и своим ценам.</p>
+        <noscript><p data-i18n="noscript">Для конструктора нужен JavaScript.</p></noscript>
+        <button class="button" id="surprise" type="button" data-only="game" data-i18n="surprise">Случайная дверь</button>
+
+        <section class="guests" data-only="game" aria-labelledby="guests-title">
           <h2 id="guests-title"><span data-i18n="guests">Кто живёт за дверью</span> <span class="chosen" data-guests-count></span></h2>
           <ul class="guests__list" data-guests></ul>
           <p class="guests__status" data-guests-status role="status"></p>
+        </section>
+
+        <section class="calculator" data-only="calculator" aria-labelledby="doors-title" hidden>
+          <form>
+            <div>
+              <h2 id="doors-title" data-i18n="calc_doors"></h2>
+              <ul class="calc-doors" data-calc="doors"></ul>
+              <button class="button" type="button" data-calc="add" data-i18n="calc_add"></button>
+            </div>
+            <fieldset>
+              <legend data-i18n="calc_construction"></legend>
+              <div class="fields">
+                <div class="field"><span id="calc-type-caption" data-i18n="calc_type"></span><div data-dropdown="type" data-caption="calc-type-caption"></div></div>
+                <div class="field"><label for="calc-quantity" data-i18n="calc_quantity"></label>
+                  <div class="stepper">
+                    <button class="button" type="button" data-step="-1" data-i18n-label="calc_less">−</button>
+                    <input class="number-field" id="calc-quantity" type="number" inputmode="numeric" data-spec="quantity" />
+                    <button class="button" type="button" data-step="1" data-i18n-label="calc_more">+</button>
+                  </div>
+                </div>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend data-i18n="calc_format"></legend>
+              <div class="sides" data-choice="format"></div>
+            </fieldset>
+            <fieldset>
+              <legend data-i18n="calc_size"></legend>
+              <div class="sides" data-choice="measured"></div>
+              <div class="fields fields--size">
+                <div class="field"><label for="calc-width" data-i18n="calc_width"></label><input class="number-field" id="calc-width" type="number" inputmode="numeric" data-spec="width" /></div>
+                <div class="field"><label for="calc-height" data-i18n="calc_height"></label><input class="number-field" id="calc-height" type="number" inputmode="numeric" data-spec="height" /></div>
+                <div class="field"><label for="calc-wall" data-i18n="calc_wall"></label><input class="number-field" id="calc-wall" type="number" inputmode="numeric" data-spec="wall" /></div>
+              </div>
+              <p class="hint" data-calc="block"></p>
+            </fieldset>
+            <fieldset>
+              <legend data-i18n="calc_finish"></legend>
+              <div class="fields">
+                <div class="field"><span id="calc-outside-caption" data-i18n="outside"></span><div data-dropdown="outside" data-caption="calc-outside-caption"></div></div>
+                <div class="field"><span id="calc-inside-caption" data-i18n="inside"></span><div data-dropdown="inside" data-caption="calc-inside-caption"></div></div>
+                <div class="field"><span id="calc-trim-caption" data-i18n="calc_trim"></span><div data-dropdown="trim" data-caption="calc-trim-caption"></div></div>
+              </div>
+            </fieldset>
+          </form>
         </section>
 
         <form id="door-form" tabindex="-1">
@@ -103,17 +152,17 @@
             <legend><span data-i18n="handle">Цвет ручки</span> <span class="chosen" data-chosen="handle"></span></legend>
             <div class="swatches" data-group="handle"></div>
           </fieldset>
-          <fieldset>
+          <fieldset data-only="game">
             <legend data-i18n="size">Размер</legend>
             <div class="size">
               <label for="width" data-i18n="width">Ширина</label>
               <input id="width" type="range" data-size="width" />
-              <span><input type="number" inputmode="numeric" data-size="width" data-i18n-label="width_exact" /> <span data-i18n="cm">см</span></span>
+              <span><input class="number-field" type="number" inputmode="numeric" data-size="width" data-i18n-label="width_exact" /> <span data-i18n="cm">см</span></span>
             </div>
             <div class="size">
               <label for="height" data-i18n="height">Высота</label>
               <input id="height" type="range" data-size="height" />
-              <span><input type="number" inputmode="numeric" data-size="height" data-i18n-label="height_exact" /> <span data-i18n="cm">см</span></span>
+              <span><input class="number-field" type="number" inputmode="numeric" data-size="height" data-i18n-label="height_exact" /> <span data-i18n="cm">см</span></span>
             </div>
           </fieldset>
           <fieldset>
@@ -126,7 +175,53 @@
           </fieldset>
         </form>
 
-        <section class="order" aria-labelledby="order-title">
+        <section class="calculator" data-only="calculator" aria-labelledby="works-title" hidden>
+          <form>
+            <div>
+              <h2 id="works-title" data-i18n="calc_works"></h2>
+              <div data-calc="works"></div>
+            </div>
+            <div class="fields" data-calc="delivery-details">
+              <div class="field"><label for="calc-km" data-i18n="calc_km"></label><input class="number-field" id="calc-km" type="number" inputmode="numeric" data-order="km" /></div>
+              <div class="field"><label for="calc-floor" data-i18n="calc_floor"></label><input class="number-field" id="calc-floor" type="number" inputmode="numeric" data-order="floor" /></div>
+            </div>
+            <div class="fields">
+              <div class="field"><label for="calc-discount" data-i18n="calc_discount"></label><input class="number-field" id="calc-discount" type="number" inputmode="numeric" data-order="discount" /></div>
+              <div class="field"><label for="calc-vat" data-i18n="calc_vat"></label><input class="number-field" id="calc-vat" type="number" inputmode="numeric" data-order="vat" /></div>
+              <div class="field"><label for="calc-client" data-i18n="calc_client"></label><input class="number-field" id="calc-client" type="text" maxlength="80" autocomplete="off" data-calc="client" /></div>
+            </div>
+          </form>
+          <div>
+            <h2 data-calc="door-title"></h2>
+            <dl class="lines" data-calc="door-lines"></dl>
+          </div>
+          <div>
+            <h2 data-i18n="calc_estimate"></h2>
+            <dl class="lines" data-calc="totals"></dl>
+            <p class="estimate-sum"><span data-i18n="total"></span> <strong data-calc="sum"></strong></p>
+            <p class="example-note" data-calc="example" data-i18n="calc_example"></p>
+          </div>
+          <div>
+            <div class="estimate-actions">
+              <button class="button button--main" type="button" data-calc="pdf" data-i18n="calc_pdf"></button>
+              <button class="button" type="button" data-calc="share" data-i18n="share_pdf" hidden></button>
+              <button class="button" type="button" data-calc="table" data-i18n="calc_table"></button>
+              <button class="button" type="button" data-calc="copy-text" data-i18n="calc_copy"></button>
+              <button class="button" type="button" data-calc="copy-link" data-i18n="copy_link"></button>
+            </div>
+            <p class="estimate-status" data-calc="status" role="status"></p>
+          </div>
+          <details class="price-list">
+            <summary data-i18n="calc_prices"></summary>
+            <div class="price-list__body">
+              <p class="hint" data-i18n="calc_prices_hint"></p>
+              <div data-calc="prices"></div>
+              <button class="button" type="button" data-calc="reset" data-i18n="calc_reset"></button>
+            </div>
+          </details>
+        </section>
+
+        <section class="order" data-only="game" aria-labelledby="order-title">
           <h2 id="order-title" data-i18n="order">Ваша дверь</h2>
           <dl class="order__details" data-order-details></dl>
           <dl class="order__lines" data-price-lines></dl>
@@ -143,7 +238,7 @@
           <p class="order__status" data-order-status role="status"></p>
         </section>
 
-        <section class="saved" aria-labelledby="saved-title">
+        <section class="saved" data-only="game" aria-labelledby="saved-title">
           <h2 id="saved-title" data-i18n="saved">Сохранённые двери</h2>
           <p class="saved__empty" data-saved-empty data-i18n="saved_empty">Здесь появятся двери, которые вы сохраните, скачаете в PDF или отправите.</p>
           <ul class="saved__list" data-saved></ul>

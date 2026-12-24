@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.1.0 (2026-12-24)
+
+The site can now be used for real work: a calculator stands beside the game.
+
+- A switch between the game and the calculator; the page remembers the choice.
+- An estimate of up to 20 doors: steel, wooden and glass, with one, one and a half or two leaves.
+- The size of the opening turns into the size of the door block; a thick wall adds an extension.
+- Finish of both sides, architraves, extras, measuring, delivery, carrying, removal and installation.
+- Your own price list, a discount and VAT.
+- A PDF with a summary and a page for every door, a table for Excel and a link with the whole estimate.
+- Sizes on the drawing of the door.
+- Custom drop-down lists and switches that work with the keyboard.
+
 ## 1.0.0 (2026-12-24)
 
 First release. The practice task of 2023 became a static site that needs no server.

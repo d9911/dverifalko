@@ -10,7 +10,7 @@ function toRgb(color) {
 }
 
 /** An SVG image knows nothing about the styles of the page, so every shape takes its colours along. */
-async function toImage(svg, width, height) {
+function copySvg(svg) {
   const copy = svg.cloneNode(true);
   const originals = svg.querySelectorAll('*');
   copy.querySelectorAll('*').forEach((node, index) => {
@@ -19,6 +19,21 @@ async function toImage(svg, width, height) {
   });
   copy.querySelector('.resident')?.remove();
   copy.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+  return copy;
+}
+
+/** Remembers both sides at this very moment, so the page may change while the picture is being painted. */
+export function takeSnapshot(sides) {
+  document.documentElement.classList.add('is-still');
+  const snapshot = sides.map((svg) => {
+    const wall = getComputedStyle(svg.parentElement);
+    return { copy: copySvg(svg), color: toRgb(wall.backgroundColor), hasPaper: wall.backgroundImage !== 'none' };
+  });
+  document.documentElement.classList.remove('is-still');
+  return snapshot;
+}
+
+async function toImage(copy, width, height) {
   copy.setAttribute('width', width);
   copy.setAttribute('height', height);
   const image = new Image(width, height);
@@ -30,23 +45,22 @@ async function toImage(svg, width, height) {
   return image;
 }
 
-export async function paintScene(sides, view, height) {
+export async function paintSnapshot(snapshot, view, height) {
   const width = Math.round((height * view.width) / view.height);
   const canvas = document.createElement('canvas');
-  canvas.width = width * sides.length;
+  canvas.width = width * snapshot.length;
   canvas.height = height;
   const context = canvas.getContext('2d');
-  for (const [index, svg] of sides.entries()) {
-    const wall = getComputedStyle(svg.parentElement);
+  for (const [index, { copy, color, hasPaper }] of snapshot.entries()) {
     const left = index * width;
-    context.fillStyle = toRgb(wall.backgroundColor);
+    context.fillStyle = color;
     context.fillRect(left, 0, width, height);
-    if (wall.backgroundImage !== 'none') {
+    if (hasPaper) {
       const unit = height / 800;
       context.fillStyle = 'rgba(255, 255, 255, 0.16)';
       for (let x = 0; x < width; x += STRIPE.step * unit) context.fillRect(left + x, 0, STRIPE.width * unit, height);
     }
-    context.drawImage(await toImage(svg, width, height), left, 0, width, height);
+    context.drawImage(await toImage(copy, width, height), left, 0, width, height);
   }
   return canvas;
 }

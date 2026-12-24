@@ -10,11 +10,11 @@
 
 <img alt="No server" src="https://img.shields.io/badge/No%20server-0B6B3F?style=for-the-badge"> <img alt="No libraries" src="https://img.shields.io/badge/No%20libraries-55685C?style=for-the-badge"> <img alt="No build step" src="https://img.shields.io/badge/No%20build%20step-55685C?style=for-the-badge"> <img alt="PDF in the browser" src="https://img.shields.io/badge/PDF%20in%20the%20browser-B8436B?style=for-the-badge"> <img alt="3 languages" src="https://img.shields.io/badge/3%20languages-3557B0?style=for-the-badge">
 
-**What will your door look like from the street and from the room? Build it, knock and see who opens. 🚪**
+**What will your door look like from the street and from the room? Build it, knock and see who opens. Then switch to the calculator and count the real ones. 🚪**
 
 <a href="https://doors.d9911.org/"><img alt="Open the site" src="https://img.shields.io/badge/Open%20the%20site-1B3FAE?style=for-the-badge"></a> <a href="https://github.com/d9911/dverifalko/releases/latest"><img alt="Download" src="https://img.shields.io/badge/Download-181717?style=for-the-badge&amp;logo=github&amp;logoColor=white"></a>
 
-<a href="#what-it-can-do">Features</a> · <a href="#the-price">Price</a> · <a href="#run-it-yourself">Run it</a> · <a href="docs/CHANGELOG.md">Changelog</a> · <a href="https://d9911.org/">Author’s site</a>
+<a href="#what-it-can-do">Features</a> · <a href="#the-calculator">Calculator</a> · <a href="#run-it-yourself">Run it</a> · <a href="docs/CHANGELOG.md">Changelog</a> · <a href="https://d9911.org/">Author’s site</a>
 
 [![Release](https://img.shields.io/github/v/release/d9911/dverifalko?label=release&color=1b3fae)](https://github.com/d9911/dverifalko/releases/latest) [![Check](https://github.com/d9911/dverifalko/actions/workflows/check.yml/badge.svg)](https://github.com/d9911/dverifalko/actions/workflows/check.yml) [![Last commit](https://img.shields.io/github/last-commit/d9911/dverifalko?color=2b8f8a)](https://github.com/d9911/dverifalko/commits) [![Stars](https://img.shields.io/github/stars/d9911/dverifalko?style=flat&color=f4b740)](https://github.com/d9911/dverifalko/stargazers)
 
@@ -38,7 +38,7 @@ Where 1.7 billion comes from: 6 door colours × 5 frames × 6 handles × 3 style
 </tr>
 <tr>
 <td width="33%" valign="top"><h3>📐 True scale</h3>from 50 × 100 to 300 × 300 cm; the plant and the umbrella show the real size</td>
-<td width="33%" valign="top"><h3>💰 Price at once</h3>every part is listed, nothing is hidden in the total</td>
+<td width="33%" valign="top"><h3>🧮 Real calculator</h3>an estimate of up to 20 doors by your own price list, with works, discount and VAT</td>
 <td width="33%" valign="top"><h3>📄 PDF</h3>a picture of the door, all the choices, the total, the dealer price and a link back</td>
 </tr>
 <tr>
@@ -47,6 +47,26 @@ Where 1.7 billion comes from: 6 door colours × 5 frames × 6 handles × 3 style
 <td width="33%" valign="top"><h3>🌙 Day and night</h3>the lamp above the door lights up; phone layout, keyboard and reduced motion included</td>
 </tr>
 </table>
+
+## The calculator
+
+Switch the page from **Game** to **Calculator** and count real doors: by the size of the opening, with your own prices and all the works.
+
+<img src="docs/calculator.png" width="100%" alt="The calculator: three doors in the estimate, sizes on the drawing">
+
+| What is counted | How |
+|---|---|
+| 📏 Size | opening 900 × 2100 mm minus the gap gives a block of 880 × 2090 mm; or enter the block itself |
+| 🚪 Door | steel, wooden or glass, by square metres; one, one and a half or two leaves |
+| 🖼️ Frame and architraves | by running metres; a thick wall adds an extension |
+| 🎨 Finish | paint, film or veneer, separately outside and inside |
+| 🔩 Extras | a second lock, a handle set, a peephole, a doorbell and hinges |
+| 🛠️ Works | measuring, delivery, carrying without a lift, removal, installation |
+| 🧾 Total | up to 20 different doors, then the discount, then VAT |
+
+**The starting prices are examples.** Enter your own under *My price list*: they stay in your browser and go into a link to the estimate when you share it. The result is a PDF with a page for every door, a table for Excel, a text or a link.
+
+<img src="docs/estimate.png" width="100%" alt="The PDF of the estimate: a summary and a page of a door">
 
 ## Screens
 
@@ -80,7 +100,7 @@ Every colour of the door has its own street and its own room:
 
 Knock, or ring if the door has a bell. Strangers are silhouettes until they open; the first six knocks bring six different residents.
 
-## The price
+## The price in the game
 
 <img src="docs/infographics/price.en.svg" width="100%" alt="Door 5,000, size 548, glass 2,500, second lock 3,000, peephole 500, doorbell 1,800, hinges 2,000: total 15,348 roubles">
 
@@ -91,7 +111,7 @@ Knock, or ring if the door has a bell. Strangers are silhouettes until they open
 | 🗝️ Handle set | ₽4,000 | 👁️ Peephole | ₽500 |
 | 🔔 Doorbell | ₽1,800 | 🔩 Hinges | ₽2,000 |
 
-The formula: `5000 + (width + 2 × 30 + 10 + 2 × 20) + (height + 20 + 2 × 30) × 1.2 + style + extras`, rounded to a whole rouble. The dealer price is 85% of the total and is shown only in the PDF. The prices are for practice. The rules are in [door.js](src/features/configurator/domain/door.js).
+The formula: `5000 + (width + 2 × 30 + 10 + 2 × 20) + (height + 20 + 2 × 30) × 1.2 + style + extras`, rounded to a whole rouble. The dealer price is 85% of the total and is shown only in the PDF. This is the price of the game; the calculator uses your price list. The rules are in [door.js](src/features/configurator/domain/door.js).
 
 ## How it works
 
@@ -107,6 +127,10 @@ flowchart LR
   F --> G["Download"]
   F --> H["Send to an app"]
   E --> I["Open it again later"]
+  J["Openings and works"] --> K["Estimate"]
+  L["Your price list"] --> K
+  K --> F
+  K --> M["Table for Excel"]
 ```
 
 Everything happens in the browser. The door is written after `#` in the address, so it is never sent to a server.
@@ -125,14 +149,14 @@ npm run dev
 |---|---|
 | `npm run dev` | the site with the production headers |
 | `npm run check` | syntax and local file references |
-| `npm test` | rules of the price, the link, the PDF file, the residents and the saved doors |
+| `npm test` | rules of the price, the link, the PDF file, the residents, the saved doors and the estimate |
 | `python3 -m http.server 8000` | a simple start without Node.js: open http://localhost:8000 |
 
 ## Technologies
 
 | Technology | What it does here | Where |
 |---|---|---|
-| <img alt="JavaScript" src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&amp;logo=javascript&amp;logoColor=black"> | ES modules without a framework; one file connects the features | [src/app/main.js](src/app/main.js) |
+| <img alt="JavaScript" src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&amp;logo=javascript&amp;logoColor=black"> | ES modules without a framework; one folder connects the features | [src/app](src/app) |
 | <img alt="SVG" src="https://img.shields.io/badge/SVG-B36B00?style=for-the-badge&amp;logo=svg&amp;logoColor=white"> | both sides of the door, drawn in centimetres | [src/features/door-scene](src/features/door-scene) |
 | <img alt="CSS" src="https://img.shields.io/badge/CSS-663399?style=for-the-badge&amp;logo=css&amp;logoColor=white"> | colours of the house through variables and `color-mix()` | [src/app/styles](src/app/styles) |
 | <img alt="Canvas" src="https://img.shields.io/badge/Canvas-2B8F8A?style=for-the-badge"> | turns the drawing into a picture for the PDF | [src/features/door-scene/picture.js](src/features/door-scene/picture.js) |
@@ -149,6 +173,8 @@ npm run dev
 ```text
 src/
   app/                      entry point that connects the features, global styles
+  features/mode/            switch between the game and the calculator
+  features/calculator/      estimate, price list, link and table: domain → ui
   features/configurator/    options, price and link of the door: domain → ui
   features/door-scene/      drawing of the street and the room, residents, colours
   features/guests/          the residents you have met
@@ -159,13 +185,13 @@ src/
   features/language/        translations: Russian, English, Spanish
   features/theme/           day and night
   features/design-prompt/   description of the design
-  shared/                   storage of the browser
+  shared/                   storage of the browser, drop-down list, switches, copying and files
   fonts/, img/              fonts with their licences, icons
 docs/                       pictures, changelog, translations of this page, archive
 .github/                    checks and releases
 ```
 
-Features do not import each other; `src/app/main.js` connects them. `docs/archive/` keeps the first version of 2023; it is not published.
+Features do not import each other; the files of `src/app/` connect them. `docs/archive/` keeps the first version of 2023; it is not published.
 
 </details>
 
@@ -176,7 +202,7 @@ flowchart LR
   A["Push to master"] --> B["Check and tests"]
   A --> C["Cloudflare: doors.d9911.org"]
   A -.-> D["GitHub Pages, if switched on"]
-  E["Tag v1.0.0"] --> F["Check and tests"] --> G["Release with notes and an archive"]
+  E["Tag v1.1.0"] --> F["Check and tests"] --> G["Release with notes and an archive"]
 ```
 
 - **Cloudflare** is the main address. `wrangler.jsonc` holds the settings and the hostname, `.assetsignore` lists what is published. The deploy command is `npx wrangler deploy`.
@@ -185,7 +211,8 @@ flowchart LR
 
 ## Good to know
 
-- The prices are for practice; this is not a shop offer.
+- The prices of the game are for practice and those of the calculator are examples; this is not a shop offer.
+- The calculator does not replace a visit of the measurer: check the opening before you order.
 - The page of the PDF is a picture, so its text cannot be selected. The link in it works.
 - Saved doors live in one browser and disappear when its data is cleared.
 - The “Send PDF” button appears only where the browser can share files.

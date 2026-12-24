@@ -35,15 +35,13 @@ ul {
 }
 
 button,
-select,
 input {
   color: inherit;
   font: inherit;
 }
 
 button,
-label,
-select {
+label {
   cursor: pointer;
 }
 
@@ -54,6 +52,15 @@ a {
 :focus-visible {
   outline: 3px solid var(--ink);
   outline-offset: 3px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* A picture is taken without waiting for the colours to change. */
+.is-still * {
+  transition: none !important;
 }
 
 .sr-only {

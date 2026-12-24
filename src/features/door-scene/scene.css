@@ -248,6 +248,20 @@
 .r-ink { fill: #141a3a; }
 .r-line { fill: none; stroke: #141a3a; stroke-linecap: round; stroke-width: 0.8; }
 
+.size-line {
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 1.4;
+}
+
+.size-label {
+  fill: #141a3a;
+}
+
+.size-text {
+  fill: #ffffff;
+}
+
 .leaf,
 .beyond,
 .bell,

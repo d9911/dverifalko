@@ -28,18 +28,20 @@ export function createForm({ root, onChange }) {
     }
   }
   const prices = [];
-  for (const [value, price] of Object.entries(MODELS)) {
+  for (const value of Object.keys(MODELS)) {
     const node = element('span', { className: 'side__price' });
-    if (price) prices.push([node, price]);
+    prices.push([node, `model-${value}`]);
     group('model').append(element('label', { className: 'side' }, element('input', { type: 'radio', name: 'model', value }), text(`model_${value}`), node));
   }
   for (const value of OPENINGS) {
     group('opening').append(element('label', { className: 'side' }, element('input', { type: 'radio', name: 'opening', value }), text(`opening_${value}`)));
   }
-  for (const [value, price] of Object.entries(EXTRAS)) {
-    const node = element('span', { className: 'extra__price' });
-    prices.push([node, price]);
-    group('extras').append(element('label', { className: 'extra' }, element('input', { type: 'checkbox', name: 'extras', value }), text(`extra_${value}`), node));
+  for (const value of Object.keys(EXTRAS)) {
+    const node = element('span', { className: 'switch-row__price' });
+    const input = element('input', { type: 'checkbox', className: 'switch', name: 'extras', value });
+    input.setAttribute('role', 'switch');
+    prices.push([node, `extra-${value}`]);
+    group('extras').append(element('label', { className: 'switch-row' }, text(`extra_${value}`), node, input));
   }
   for (const [name, { min, max }] of Object.entries(LIMITS)) {
     for (const input of root.querySelectorAll(`[data-size="${name}"]`)) Object.assign(input, { min, max, step: 1 });
@@ -59,14 +61,15 @@ export function createForm({ root, onChange }) {
   });
 
   return {
-    render(door, { translate, formatPrice }) {
+    /** `getPrice` gives the price of `model-…` and `extra-…`: the game and the calculator have different ones. */
+    render(door, { translate, formatPrice, getPrice }) {
       for (const [node, key] of texts) node.textContent = translate(key);
-      for (const [node, price] of prices) node.textContent = `+${formatPrice(price)}`;
+      for (const [node, name] of prices) node.textContent = getPrice(name) ? `+${formatPrice(getPrice(name))}` : '';
       for (const name of Object.keys(CHOICES)) root.querySelector(`[data-chosen="${name}"]`).textContent = translate(`${name}_${door[name]}`);
       for (const input of root.querySelectorAll('input')) {
         if (input.type === 'radio') input.checked = door[input.name] === input.value;
         else if (input.type === 'checkbox') input.checked = door.extras.includes(input.value);
-        else if (Number(input.value) !== door[input.dataset.size]) input.value = door[input.dataset.size];
+        else if (door[input.dataset.size] && Number(input.value) !== door[input.dataset.size]) input.value = door[input.dataset.size];
       }
     },
   };
