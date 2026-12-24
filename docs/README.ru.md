@@ -1,69 +1,156 @@
+<div align="center">
+
+<img src="../src/img/icon.svg" width="120" alt="">
+
 # Тук-тук
 
-<img src="../src/img/icon-192x192.png" alt="Тук-тук" width="96">
+[English](../README.md) · **Русский** · [Español](README.es.md)
 
-[English](../README.md) · [Русский](README.ru.md) · [Español](README.es.md)
+<img alt="JavaScript" src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&amp;logo=javascript&amp;logoColor=black"> <img alt="HTML5" src="https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&amp;logo=html5&amp;logoColor=white"> <img alt="CSS" src="https://img.shields.io/badge/CSS-663399?style=for-the-badge&amp;logo=css&amp;logoColor=white"> <img alt="SVG" src="https://img.shields.io/badge/SVG-B36B00?style=for-the-badge&amp;logo=svg&amp;logoColor=white"> <img alt="Canvas" src="https://img.shields.io/badge/Canvas-2B8F8A?style=for-the-badge"> <img alt="PDF" src="https://img.shields.io/badge/PDF-B8436B?style=for-the-badge"> <img alt="Web Audio" src="https://img.shields.io/badge/Web%20Audio-3557B0?style=for-the-badge"> <img alt="Web Share" src="https://img.shields.io/badge/Web%20Share-1B3FAE?style=for-the-badge"> <img alt="Node.js 22+" src="https://img.shields.io/badge/Node.js%2022%2B-5FA04E?style=for-the-badge&amp;logo=nodedotjs&amp;logoColor=white"> <img alt="Cloudflare Workers" src="https://img.shields.io/badge/Cloudflare%20Workers-F38020?style=for-the-badge&amp;logo=cloudflareworkers&amp;logoColor=white"> <img alt="GitHub Actions" src="https://img.shields.io/badge/GitHub%20Actions-2088FF?style=for-the-badge&amp;logo=githubactions&amp;logoColor=white"> <img alt="GitHub Pages" src="https://img.shields.io/badge/GitHub%20Pages-222222?style=for-the-badge&amp;logo=github&amp;logoColor=white">
 
-![JavaScript vanilla](https://img.shields.io/badge/JavaScript-vanilla-F7DF1E?logo=javascript&logoColor=black)
-![Graphics SVG](https://img.shields.io/badge/Graphics-SVG-FFB13B?logo=svg&logoColor=black)
-[![Check](https://github.com/d9911/dverifalko/actions/workflows/check.yml/badge.svg)](https://github.com/d9911/dverifalko/actions/workflows/check.yml)
-[![Release](https://img.shields.io/github/v/release/d9911/dverifalko)](https://github.com/d9911/dverifalko/releases)
+<img alt="Без сервера" src="https://img.shields.io/badge/%D0%91%D0%B5%D0%B7%20%D1%81%D0%B5%D1%80%D0%B2%D0%B5%D1%80%D0%B0-0B6B3F?style=for-the-badge"> <img alt="Без библиотек" src="https://img.shields.io/badge/%D0%91%D0%B5%D0%B7%20%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA-55685C?style=for-the-badge"> <img alt="Без сборки" src="https://img.shields.io/badge/%D0%91%D0%B5%D0%B7%20%D1%81%D0%B1%D0%BE%D1%80%D0%BA%D0%B8-55685C?style=for-the-badge"> <img alt="PDF в браузере" src="https://img.shields.io/badge/PDF%20%D0%B2%20%D0%B1%D1%80%D0%B0%D1%83%D0%B7%D0%B5%D1%80%D0%B5-B8436B?style=for-the-badge"> <img alt="3 языка" src="https://img.shields.io/badge/3%20%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0-3557B0?style=for-the-badge">
 
-**Как ваша дверь выглядит с улицы и из комнаты?** Соберите её, постучите и узнайте, кто откроет. 🚪
+**Как ваша дверь выглядит с улицы и из комнаты? Соберите её, постучите и узнайте, кто откроет. 🚪**
 
-![В дверь стучат, она открывается, а дом меняет цвета](demo.gif)
+<a href="https://doors.d9911.org/"><img alt="Открыть сайт" src="https://img.shields.io/badge/%D0%9E%D1%82%D0%BA%D1%80%D1%8B%D1%82%D1%8C%20%D1%81%D0%B0%D0%B9%D1%82-1B3FAE?style=for-the-badge"></a> <a href="https://github.com/d9911/dverifalko/releases/latest"><img alt="Скачать" src="https://img.shields.io/badge/%D0%A1%D0%BA%D0%B0%D1%87%D0%B0%D1%82%D1%8C-181717?style=for-the-badge&amp;logo=github&amp;logoColor=white"></a>
+
+<a href="#что-умеет">Возможности</a> · <a href="#цена">Цена</a> · <a href="#запуск-у-себя">Запуск</a> · <a href="CHANGELOG.md">Журнал версий</a> · <a href="https://d9911.org/">Сайт автора</a>
+
+[![Release](https://img.shields.io/github/v/release/d9911/dverifalko?label=release&color=1b3fae)](https://github.com/d9911/dverifalko/releases/latest) [![Check](https://github.com/d9911/dverifalko/actions/workflows/check.yml/badge.svg)](https://github.com/d9911/dverifalko/actions/workflows/check.yml) [![Last commit](https://img.shields.io/github/last-commit/d9911/dverifalko?color=2b8f8a)](https://github.com/d9911/dverifalko/commits) [![Stars](https://img.shields.io/github/stars/d9911/dverifalko?style=flat&color=f4b740)](https://github.com/d9911/dverifalko/stargazers)
+
+<img src="demo.gif" width="900" alt="В дверь стучат, она открывается, а дом меняет цвета">
+
+</div>
+
+## В числах
+
+<img src="infographics/numbers.ru.svg" width="100%" alt="1,7 миллиарда вариантов двери, 6 жильцов, 3 языка, 0 библиотек, 0 серверов">
+
+Откуда 1,7 миллиарда: 6 цветов полотна × 5 рам × 6 ручек × 3 вида × 2 стороны × 2⁵ наборов аксессуаров = 34 560 дверей. С 251 шириной и 201 высотой получается 1 743 586 560.
 
 ## Что умеет
 
-- Показывает сразу обе стороны двери; в комнате ручка стоит зеркально.
-- Даёт три вида полотна: панели, доски и стекло.
-- Меняет цвет полотна, рамы и ручки, размер от 50 × 100 до 300 × 300 см и сторону открывания.
-- Рисует все аксессуары: второй замок, набор ручек, глазок, звонок и петли.
-- Сразу считает цену и показывает, из чего она сложилась. Цены учебные.
-- Хранит всю дверь в ссылке: ею можно поделиться или сохранить в закладках.
-- Делает **PDF** прямо в браузере: дверь с обеих сторон, все параметры, итог, дилерская цена и ссылка обратно на дверь.
-- Передаёт PDF в Telegram или другое приложение, если браузер умеет делиться файлами; отправляет ссылку, копирует описание и печатает его везде. Без вас ничего не отправляется: у сайта нет сервера и ключей.
-- Помнит до 12 дверей в этом браузере, любую можно открыть снова.
-- Открывается после стука или звонка. За дверью живут шестеро, познакомьтесь со всеми.
-- Есть день и ночь, три языка, версия для телефона и управление с клавиатуры.
+<table>
+<tr>
+<td width="33%" valign="top"><h3>🚪 Сразу обе стороны</h3>слева улица, справа комната; ручка стоит зеркально, как у настоящей двери</td>
+<td width="33%" valign="top"><h3>🎨 Свой дом у каждого цвета</h3>шесть цветов полотна, и каждый перекрашивает улицу, комнату и кнопки</td>
+<td width="33%" valign="top"><h3>🪟 Три вида</h3>панели, доски или стекло, через которое видно другую сторону</td>
+</tr>
+<tr>
+<td width="33%" valign="top"><h3>📐 Настоящий масштаб</h3>от 50 × 100 до 300 × 300 см; цветок и зонт показывают реальный размер</td>
+<td width="33%" valign="top"><h3>💰 Цена сразу</h3>видна каждая часть, в итоге ничего не спрятано</td>
+<td width="33%" valign="top"><h3>📄 PDF</h3>рисунок двери, все параметры, итог, дилерская цена и ссылка обратно</td>
+</tr>
+<tr>
+<td width="33%" valign="top"><h3>✈️ Отправка</h3>файл PDF, если браузер это умеет, ссылка для Telegram, копирование и печать</td>
+<td width="33%" valign="top"><h3>💾 Сохранённые двери</h3>до 12 дверей хранятся в вашем браузере; вся дверь помещается и в ссылку</td>
+<td width="33%" valign="top"><h3>🌙 День и ночь</h3>ночью загорается лампа над дверью; есть версия для телефона и управление с клавиатуры</td>
+</tr>
+</table>
 
-## Скриншоты
+## Экраны
 
-| День | Ночь |
-| --- | --- |
-| ![День](day.png) | ![Ночь](night.png) |
+<table>
+<tr>
+<td width="50%" valign="top"><img src="day.png" alt="День"><br><b>День</b></td>
+<td width="50%" valign="top"><img src="night.png" alt="Ночь"><br><b>Ночь</b></td>
+</tr>
+</table>
 
-| Телефон | PDF |
-| --- | --- |
-| <img src="phone.png" alt="Телефон" width="260"> | <img src="pdf.png" alt="PDF" width="400"> |
+<table>
+<tr>
+<td width="40%" valign="top"><img src="phone.png" alt="Телефон"><br><b>Телефон</b></td>
+<td width="60%" valign="top"><img src="pdf.png" alt="PDF"><br><b>PDF</b></td>
+</tr>
+</table>
 
 У каждого цвета двери своя улица и своя комната:
 
-![Шесть дверей с обеих сторон](houses.png)
+<img src="houses.png" width="100%" alt="Шесть дверей с обеих сторон">
+
+## Кто откроет
+
+<img src="infographics/residents.svg" width="100%" alt="Кот, Гусь, Привидение, Сова, Ёж, Робот">
+
+<div align="center">
+
+🐱 <b>Кот</b> &nbsp; 🪿 <b>Гусь</b> &nbsp; 👻 <b>Привидение</b> &nbsp; 🦉 <b>Сова</b> &nbsp; 🦔 <b>Ёж</b> &nbsp; 🤖 <b>Робот</b>
+
+</div>
+
+Постучите или позвоните, если у двери есть звонок. Незнакомцы видны силуэтами, пока не откроют; за первые шесть стуков придут шесть разных жильцов.
 
 ## Цена
 
-`5000 + (ширина + 2 × 30 + 10 + 2 × 20) + (высота + 20 + 2 × 30) × 1,2 + вид полотна + аксессуары`, округление до рубля. Доски добавляют 1200 ₽, стекло 2500 ₽. Дилерская цена в PDF равна 85% итога. Обычная дверь 60 × 200 см: 5000 + 170 + 336 = 5506 ₽. Правила лежат в [door.js](../src/features/configurator/domain/door.js).
+<img src="infographics/price.ru.svg" width="100%" alt="Дверь 5000, размер 548, стекло 2500, замок 3000, глазок 500, звонок 1800, петли 2000: итого 15 348 рублей">
+
+| Что выбрано | Добавляет | Что выбрано | Добавляет |
+|---|---:|---|---:|
+| 🚪 Дверь | 5 000 ₽ | 🪵 Доски | 1 200 ₽ |
+| 🪟 Стекло | 2 500 ₽ | 🔒 Дополнительный замок | 3 000 ₽ |
+| 🗝️ Набор ручек | 4 000 ₽ | 👁️ Глазок | 500 ₽ |
+| 🔔 Дверной звонок | 1 800 ₽ | 🔩 Петли | 2 000 ₽ |
+
+Формула: `5000 + (ширина + 2 × 30 + 10 + 2 × 20) + (высота + 20 + 2 × 30) × 1,2 + вид полотна + аксессуары`, округление до рубля. Дилерская цена равна 85% итога и видна только в PDF. Цены учебные. Правила лежат в [door.js](../src/features/configurator/domain/door.js).
+
+## Как это работает
+
+```mermaid
+flowchart LR
+  A["Ваш выбор"] --> B["Правила двери"]
+  B --> C["Два рисунка"]
+  B --> D["Цена по частям"]
+  B --> E["Ссылка со всей дверью"]
+  C --> F["Страница PDF"]
+  D --> F
+  E --> F
+  F --> G["Скачать"]
+  F --> H["Отправить в приложение"]
+  E --> I["Открыть позже"]
+```
+
+Всё происходит в браузере. Дверь записана в адресе после знака `#`, поэтому на сервер она не попадает.
 
 ## Запуск у себя
 
-Это статический сайт на ES-модулях, ему нужен HTTP-сервер. С Node.js 22 или новее:
+Нужен Node.js 22 или новее. Устанавливать и собирать ничего не надо; при первом запуске скачается Wrangler.
 
 ```bash
-npm run dev     # Wrangler с рабочими заголовками
-npm run check   # синтаксис и ссылки на файлы
-npm test        # тесты цены и ссылки
+git clone https://github.com/d9911/dverifalko.git
+cd dverifalko
+npm run dev
 ```
 
-Без Node.js запустите `python3 -m http.server 8000` и откройте [http://localhost:8000](http://localhost:8000).
+| Команда | Что делает |
+|---|---|
+| `npm run dev` | сайт с рабочими заголовками |
+| `npm run check` | синтаксис и ссылки на файлы |
+| `npm test` | правила цены, ссылки, файла PDF, жильцов и сохранённых дверей |
+| `python3 -m http.server 8000` | простой запуск без Node.js: откройте http://localhost:8000 |
 
-## Структура
+## Технологии
+
+| Технология | Что делает здесь | Где |
+|---|---|---|
+| <img alt="JavaScript" src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&amp;logo=javascript&amp;logoColor=black"> | ES-модули без фреймворка; функции соединяет один файл | [src/app/main.js](../src/app/main.js) |
+| <img alt="SVG" src="https://img.shields.io/badge/SVG-B36B00?style=for-the-badge&amp;logo=svg&amp;logoColor=white"> | обе стороны двери, нарисованные в сантиметрах | [src/features/door-scene](../src/features/door-scene) |
+| <img alt="CSS" src="https://img.shields.io/badge/CSS-663399?style=for-the-badge&amp;logo=css&amp;logoColor=white"> | цвета дома через переменные и `color-mix()` | [src/app/styles](../src/app/styles) |
+| <img alt="Canvas" src="https://img.shields.io/badge/Canvas-2B8F8A?style=for-the-badge"> | превращает рисунок в картинку для PDF | [src/features/door-scene/picture.js](../src/features/door-scene/picture.js) |
+| <img alt="PDF" src="https://img.shields.io/badge/PDF-B8436B?style=for-the-badge"> | файл записывается побайтно, без библиотеки | [src/features/pdf/domain/pdf-file.js](../src/features/pdf/domain/pdf-file.js) |
+| <img alt="Web Share" src="https://img.shields.io/badge/Web%20Share-1B3FAE?style=for-the-badge"> | передаёт PDF в Telegram и другие приложения | [src/features/order/order.js](../src/features/order/order.js) |
+| <img alt="Web Audio" src="https://img.shields.io/badge/Web%20Audio-3557B0?style=for-the-badge"> | звуки стука и звонка без звуковых файлов | [src/features/knock/sound.js](../src/features/knock/sound.js) |
+| <img alt="Node.js 22+" src="https://img.shields.io/badge/Node.js%2022%2B-5FA04E?style=for-the-badge&amp;logo=nodedotjs&amp;logoColor=white"> | проверки и тесты без зависимостей | [.github/scripts](../.github/scripts) |
+| <img alt="Cloudflare Workers" src="https://img.shields.io/badge/Cloudflare%20Workers-F38020?style=for-the-badge&amp;logo=cloudflareworkers&amp;logoColor=white"> | размещение файлов сайта и адрес | [wrangler.jsonc](../wrangler.jsonc) |
+| <img alt="GitHub Actions" src="https://img.shields.io/badge/GitHub%20Actions-2088FF?style=for-the-badge&amp;logo=githubactions&amp;logoColor=white"> | проверки, релизы, GitHub Pages и обновление года | [.github/workflows](../.github/workflows) |
+
+<details>
+<summary><b>Структура проекта</b></summary>
 
 ```text
 src/
   app/                      точка входа, которая соединяет функции, общие стили
   features/configurator/    варианты, цена и ссылка двери: domain → ui
-  features/door-scene/      рисунок улицы и комнаты, жильцы, цвета домов
+  features/door-scene/      рисунок улицы и комнаты, жильцы, цвета
   features/guests/          жильцы, с которыми вы знакомы
   features/order/           цена по частям, кнопки PDF, Telegram, копирование, печать
   features/pdf/             страница PDF и сам файл
@@ -73,22 +160,43 @@ src/
   features/theme/           день и ночь
   features/design-prompt/   описание дизайна
   shared/                   память браузера
-  fonts/                    шрифты (SIL OFL 1.1)
-  img/                      иконки
+  fonts/, img/              шрифты с лицензиями, иконки
+docs/                       картинки, журнал версий, переводы этой страницы, архив
+.github/                    проверки и релизы
 ```
 
 Функции не импортируют друг друга, их соединяет `src/app/main.js`. В `docs/archive/` лежит первая версия 2023 года, она не публикуется.
 
+</details>
+
 ## Публикация
 
-- **Cloudflare**: основной адрес, [doors.d9911.org](https://doors.d9911.org/). Настройки и адрес записаны в `wrangler.jsonc`, список публикуемых файлов в `.assetsignore`. Сборки нет, команда публикации `npx wrangler deploy`.
-- **GitHub Pages**: второй адрес, по желанию. Выберите *Settings → Pages → Source → GitHub Actions*, и `pages.yml` будет публиковать каждый push.
-- **Релизы** появляются сами: тег вида `v1.0.0` запускает проверки и публикует описание из [CHANGELOG.md](CHANGELOG.md) вместе с архивом сайта.
+```mermaid
+flowchart LR
+  A["Push в master"] --> B["Проверка и тесты"]
+  A --> C["Cloudflare: doors.d9911.org"]
+  A -.-> D["GitHub Pages, если включён"]
+  E["Тег v1.0.0"] --> F["Проверка и тесты"] --> G["Релиз с описанием и архивом"]
+```
 
-## Автор
+- **Cloudflare**: основной адрес. Настройки и адрес записаны в `wrangler.jsonc`, список публикуемых файлов в `.assetsignore`. Команда публикации `npx wrangler deploy`.
+- **GitHub Pages**: по желанию, *Settings → Pages → Source → GitHub Actions*.
+- **Релизы** берут описание из [журнала версий](CHANGELOG.md).
+
+## Полезно знать
+
+- Цены учебные, это не предложение магазина.
+- Страница в PDF — это картинка, поэтому текст в ней не выделяется. Ссылка работает.
+- Сохранённые двери живут в одном браузере и пропадут, если очистить его данные.
+- Кнопка «Отправить PDF» видна только там, где браузер умеет делиться файлами.
+- Сайт проверен в Chromium; Safari, Firefox и настоящие телефоны пока не проверялись.
+
+## Автор и лицензии
 
 Denis Gutsuliak ([d9911.org](https://d9911.org/)), 2023–2026.
 
-## Лицензия
+Код: [Apache License 2.0](../LICENSE). Шрифты Unbounded и Onest: SIL Open Font License 1.1, тексты в [src/fonts](../src/fonts).
 
-Код: [Apache License 2.0](../LICENSE). Шрифты: SIL Open Font License 1.1, тексты в [src/fonts](../src/fonts).
+Нашли ошибку или есть идея? [Напишите](https://github.com/d9911/dverifalko/issues/new).
+
+<img alt="Apache 2.0" src="https://img.shields.io/badge/Apache%202.0-D22128?style=for-the-badge&amp;logo=apache&amp;logoColor=white"> <img alt="SIL OFL 1.1" src="https://img.shields.io/badge/SIL%20OFL%201.1-4B5563?style=for-the-badge">
