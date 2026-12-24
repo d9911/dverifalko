@@ -1,0 +1,10 @@
+# Once a month GitHub offers one pull request with fresh versions of the actions used in the workflows.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ['*']

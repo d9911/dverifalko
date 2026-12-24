@@ -12,7 +12,7 @@
 
 **What will your door look like from the street and from the room? Build it, knock and see who opens. Then switch to the calculator and count the real ones. 🚪**
 
-<a href="https://doors.d9911.org/"><img alt="Open the site" src="https://img.shields.io/badge/Open%20the%20site-1B3FAE?style=for-the-badge"></a> <a href="https://github.com/d9911/dverifalko/releases/latest"><img alt="Download" src="https://img.shields.io/badge/Download-181717?style=for-the-badge&amp;logo=github&amp;logoColor=white"></a>
+<a href="https://doors.d9911.org/"><img alt="Open the site" src="https://img.shields.io/badge/Open%20the%20site-1B3FAE?style=for-the-badge"></a> <a href="https://github.com/d9911/dverifalko/releases/latest/download/knock-knock.html"><img alt="Download" src="https://img.shields.io/badge/Download-181717?style=for-the-badge&amp;logo=github&amp;logoColor=white"></a>
 
 <a href="#what-it-can-do">Features</a> · <a href="#the-calculator">Calculator</a> · <a href="#run-it-yourself">Run it</a> · <a href="docs/CHANGELOG.md">Changelog</a> · <a href="https://d9911.org/">Author’s site</a>
 
@@ -43,7 +43,7 @@ Where 1.7 billion comes from: 6 door colours × 5 frames × 6 handles × 3 style
 </tr>
 <tr>
 <td width="33%" valign="top"><h3>✈️ Sharing</h3>a PDF file where the browser allows it, a link for Telegram, copying and printing</td>
-<td width="33%" valign="top"><h3>💾 Saved doors</h3>up to 12 doors stay in your browser; the whole door also fits into its link</td>
+<td width="33%" valign="top"><h3>💾 Memory</h3>the last door, the estimate, up to 12 saved doors, the theme, the language and your statistics stay in the browser</td>
 <td width="33%" valign="top"><h3>🌙 Day and night</h3>the lamp above the door lights up; phone layout, keyboard and reduced motion included</td>
 </tr>
 </table>
@@ -137,7 +137,9 @@ Everything happens in the browser. The door is written after `#` in the address,
 
 ## Run it yourself
 
-You need Node.js 22 or later. There is nothing to install or build; the first start downloads Wrangler.
+You need Node.js 22 or later. There is nothing to install; the first start downloads Wrangler.
+
+**Without Node.js and the internet:** download [knock-knock.html](https://github.com/d9911/dverifalko/releases/latest/download/knock-knock.html) and open it with a double click.
 
 ```bash
 git clone https://github.com/d9911/dverifalko.git
@@ -150,6 +152,7 @@ npm run dev
 | `npm run dev` | the site with the production headers |
 | `npm run check` | syntax and local file references |
 | `npm test` | rules of the price, the link, the PDF file, the residents, the saved doors and the estimate |
+| `npm run build` | the whole site in one file, `dist/knock-knock.html` |
 | `python3 -m http.server 8000` | a simple start without Node.js: open http://localhost:8000 |
 
 ## Technologies
@@ -181,6 +184,7 @@ src/
   features/order/           price by parts, PDF buttons, Telegram, copying, printing
   features/pdf/             the PDF page and the file
   features/saved/           saved doors
+  features/stats/           statistics of the visitor
   features/knock/           sounds of a knock and a bell
   features/language/        translations: Russian, English, Spanish
   features/theme/           day and night
@@ -202,19 +206,19 @@ flowchart LR
   A["Push to master"] --> B["Check and tests"]
   A --> C["Cloudflare: doors.d9911.org"]
   A -.-> D["GitHub Pages, if switched on"]
-  E["Tag v1.1.0"] --> F["Check and tests"] --> G["Release with notes and an archive"]
+  E["New version in package.json"] --> F["Check and tests"] --> G["Release with notes and files"]
 ```
 
 - **Cloudflare** is the main address. `wrangler.jsonc` holds the settings and the hostname, `.assetsignore` lists what is published. The deploy command is `npx wrangler deploy`.
 - **GitHub Pages** is optional: *Settings → Pages → Source → GitHub Actions*.
-- **Releases** take their notes from the [changelog](docs/CHANGELOG.md).
+- **Releases** appear by themselves. Raise `version` in `package.json`, describe it in the [changelog](docs/CHANGELOG.md) and push: the tag, the notes and the files are made by `release.yml`.
 
 ## Good to know
 
 - The prices of the game are for practice and those of the calculator are examples; this is not a shop offer.
 - The calculator does not replace a visit of the measurer: check the opening before you order.
 - The page of the PDF is a picture, so its text cannot be selected. The link in it works.
-- Saved doors live in one browser and disappear when its data is cleared.
+- Doors, estimates, prices and statistics live in one browser and disappear when its data is cleared.
 - The “Send PDF” button appears only where the browser can share files.
 - The site has been tested in Chromium; Safari, Firefox and real phones have not been checked yet.
 

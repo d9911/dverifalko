@@ -15,8 +15,9 @@ function element(tag, properties = {}, ...children) {
 /**
  * The controls of the estimate. `actions` change the estimate: select, add, remove, setSpec, setOrder, setPrice,
  * resetPrices, setClient; `files` make the PDF and the table, `getText` and `getLink` give the words to copy.
+ * `onTake` is called when a file has been downloaded or sent.
  */
-export function createCalculator({ root, translate, actions, files }) {
+export function createCalculator({ root, translate, actions, files, onTake }) {
   const find = (name) => root.querySelector(`[data-calc="${name}"]`);
   const labels = [];
   const label = (key, tag = 'span', properties) => {
@@ -86,10 +87,11 @@ export function createCalculator({ root, translate, actions, files }) {
   find('add').addEventListener('click', actions.add);
   find('reset').addEventListener('click', actions.resetPrices);
 
-  takeAway.connectPdf({ downloadButton: find('pdf'), shareButton: find('share'), makePdf: files.makePdf });
+  takeAway.connectPdf({ downloadButton: find('pdf'), shareButton: find('share'), makePdf: files.makePdf, onTake });
   find('table').addEventListener('click', () => {
     takeAway.download(files.makeTable());
     takeAway.say('table_done');
+    onTake();
   });
   find('copy-text').addEventListener('click', () => takeAway.copy(files.getText(), 'estimate_copied'));
   find('copy-link').addEventListener('click', () => takeAway.copy(files.getLink(), 'link_copied'));

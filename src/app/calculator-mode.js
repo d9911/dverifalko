@@ -10,6 +10,7 @@ import { storage } from '../shared/storage.js';
 import { getLook, getToday } from './door-look.js';
 
 const ESTIMATE_KEY = 'doors.estimate';
+const SELECTED_KEY = 'doors.selected';
 const CLIENT_KEY = 'doors.client';
 const PICTURE_HEIGHT = 900;
 const NEW_ESTIMATE = 'mode=calculator';
@@ -17,10 +18,10 @@ const NEW_ESTIMATE = 'mode=calculator';
 export const isEstimate = (hash) => Boolean(decodeEstimate(hash, doorLook));
 
 /** Count real doors: sizes of the opening, own prices, works, discount and tax. */
-export function createCalculatorMode({ form, scene, language, showPrice, setHash, getLink }) {
+export function createCalculatorMode({ form, scene, language, stats, showPrice, setHash, getLink }) {
   const { translate, formatPrice, formatNumber } = language;
   let estimate = decodeEstimate(storage.get(ESTIMATE_KEY) ?? NEW_ESTIMATE, doorLook) ?? decodeEstimate(NEW_ESTIMATE, doorLook);
-  let selected = 0;
+  let selected = toIndex(storage.get(SELECTED_KEY));
   let client = storage.get(CLIENT_KEY) ?? '';
   /** An estimate opened from somebody's link lives in the address and does not replace the visitor's own one. */
   let isOwn = true;
@@ -31,6 +32,7 @@ export function createCalculatorMode({ form, scene, language, showPrice, setHash
     actions: {
       select(index) {
         selected = index;
+        saveSelected();
         render();
       },
       add() {
@@ -55,6 +57,7 @@ export function createCalculatorMode({ form, scene, language, showPrice, setHash
         storage.set(CLIENT_KEY, client);
       },
     },
+    onTake: () => stats.add('files'),
     files: { makePdf, makeTable: makeTableFile, getText, getLink: getOwnLink },
   });
 
@@ -69,7 +72,16 @@ export function createCalculatorMode({ form, scene, language, showPrice, setHash
   function update(next) {
     estimate = { ...estimate, ...next };
     if (isOwn) storage.set(ESTIMATE_KEY, encode());
+    saveSelected();
     enter();
+  }
+
+  function toIndex(value) {
+    return Math.min(estimate.items.length - 1, Math.max(0, Number.parseInt(value, 10) || 0));
+  }
+
+  function saveSelected() {
+    if (isOwn) storage.set(SELECTED_KEY, String(selected));
   }
 
   function enter() {
@@ -238,8 +250,8 @@ export function createCalculatorMode({ form, scene, language, showPrice, setHash
       const opened = decodeEstimate(hash, doorLook);
       if (opened) {
         estimate = opened;
-        selected = 0;
         isOwn = [encode(), null].includes(storage.get(ESTIMATE_KEY));
+        selected = isOwn ? toIndex(storage.get(SELECTED_KEY)) : 0;
       }
       render();
     },

@@ -6,8 +6,10 @@ import { playBell, playKnock } from '../features/knock/sound.js';
 import { createOrder } from '../features/order/order.js';
 import { createPdfFile } from '../features/pdf/pdf.js';
 import { createSaved } from '../features/saved/saved.js';
+import { storage } from '../shared/storage.js';
 import { getLook, getToday } from './door-look.js';
 
+const DOOR_KEY = 'doors.door';
 const OPEN_DELAY_MS = 520;
 const PICTURE_HEIGHT = 1100;
 const pick = (list) => list[Math.floor(Math.random() * list.length)];
@@ -17,14 +19,14 @@ const getPrice = (name) => {
 };
 
 /** Build a door, knock on it and meet the residents. */
-export function createGameMode({ form, scene, language, showPrice, setHash, getLink }) {
+export function createGameMode({ form, scene, language, stats, showPrice, setHash, getLink }) {
   const { translate, formatPrice } = language;
   const knockButton = document.querySelector('#knock');
-  let door = decodeDoor('');
+  let door = decodeDoor(storage.get(DOOR_KEY) ?? '');
   let openTimer;
 
   const guests = createGuests({ root: document.querySelector('.guests'), residents: RESIDENTS, translate });
-  const order = createOrder({ root: document.querySelector('.order'), translate, makePdf, onTake: () => saved.add() });
+  const order = createOrder({ root: document.querySelector('.order'), translate, makePdf, onTake: takeDoor });
   const saved = createSaved({
     root: document.querySelector('.saved'),
     translate,
@@ -40,8 +42,14 @@ export function createGameMode({ form, scene, language, showPrice, setHash, getL
     },
   });
 
+  function takeDoor() {
+    saved.add();
+    stats.add('files');
+  }
+
   function change(next) {
     door = normalizeDoor({ ...door, ...next });
+    storage.set(DOOR_KEY, encodeDoor(door));
     enter();
   }
 
@@ -122,12 +130,14 @@ export function createGameMode({ form, scene, language, showPrice, setHash, getL
       if (knockButton.hidden) return;
       scene.open();
       guests.meet(guest);
+      stats.meet(guest);
       renderKnockButton();
     }, OPEN_DELAY_MS);
   }
 
   knockButton.addEventListener('click', knock);
   document.querySelector('#surprise').addEventListener('click', () => {
+    stats.add('random');
     change({
       paint: pick(Object.keys(PAINTS)),
       film: pick(Object.keys(FILMS)),
@@ -145,8 +155,10 @@ export function createGameMode({ form, scene, language, showPrice, setHash, getL
     enter,
     knock,
     render,
+    forgetGuests: guests.forget,
+    /** A page without an address opens the last door of the visitor. */
     open(hash) {
-      door = decodeDoor(hash);
+      if (hash.length > 1) door = decodeDoor(hash);
       render();
     },
   };

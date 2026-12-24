@@ -38,6 +38,12 @@ export function createGuests({ root, residents, translate }) {
       storage.set(KEY, met.join(','));
       render();
     },
+    forget() {
+      met = [];
+      last = undefined;
+      storage.set(KEY, '');
+      render();
+    },
     render,
   };
 }

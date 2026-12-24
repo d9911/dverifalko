@@ -2,7 +2,7 @@ name: Check
 
 on:
   push:
-    branches: ['**']
+    branches: [master, main]
   pull_request:
 
 permissions:
@@ -20,3 +20,5 @@ jobs:
         run: npm run check
       - name: Domain tests
         run: npm test
+      - name: The site in one file can be built
+        run: npm run build

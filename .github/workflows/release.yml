@@ -1,12 +1,20 @@
 name: Release
 
-# A pushed tag such as v1.0.0 becomes a GitHub release: notes from docs/CHANGELOG.md and an archive of the site.
+# A new version in package.json becomes a GitHub release by itself: the tag, the notes from docs/CHANGELOG.md and the files.
+# A push with an old version changes nothing.
 on:
   push:
-    tags: ['v*']
+    branches: [master, main]
+  workflow_dispatch:
 
 permissions:
   contents: write
+
+concurrency:
+  group: release
+
+env:
+  GH_TOKEN: ${{ github.token }}
 
 jobs:
   release:
@@ -16,20 +24,46 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version: 22
-      - name: The tag is the version of package.json
-        run: test "$GITHUB_REF_NAME" = "v$(node -p "require('./package.json').version")"
-      - run: npm run check
-      - run: npm test
-      - name: Notes of this version
+      - name: Is this version new?
+        id: version
         run: |
-          awk -v version="${GITHUB_REF_NAME#v}" '
+          version="$(node -p "require('./package.json').version")"
+          echo "number=$version" >> "$GITHUB_OUTPUT"
+          published="$(gh api --paginate "repos/$GITHUB_REPOSITORY/releases" --jq '.[].tag_name')"
+          if grep -qxF "v$version" <<< "$published"; then
+            echo "Version $version is already published."
+          else
+            echo 'is_new=true' >> "$GITHUB_OUTPUT"
+          fi
+      - name: Check and tests
+        if: steps.version.outputs.is_new
+        run: |
+          npm run check
+          npm test
+      - name: Files
+        if: steps.version.outputs.is_new
+        run: |
+          npm run build
+          zip -r dist/knock-knock-site.zip index.html src LICENSE _headers robots.txt sitemap.xml -x '*.test.js'
+      - name: Notes
+        if: steps.version.outputs.is_new
+        env:
+          VERSION: ${{ steps.version.outputs.number }}
+        run: |
+          awk -v version="$VERSION" '
             /^## / { found = ($2 == version); next }
             found
-          ' docs/CHANGELOG.md > notes.md
-          grep -q '[^[:space:]]' notes.md
-      - name: Archive of the site
-        run: zip -r "knock-knock-$GITHUB_REF_NAME.zip" index.html src LICENSE -x '*.test.js'
+          ' docs/CHANGELOG.md > dist/notes.md
+          grep -q '[^[:space:]]' dist/notes.md
+          cat >> dist/notes.md <<'NOTES'
+
+          ### Which file to take
+
+          - **knock-knock.html**: the whole site in one file. Download it and open it with a double click; the internet is not needed.
+          - **knock-knock-site.zip**: the files for your own hosting.
+          NOTES
       - name: Publish
+        if: steps.version.outputs.is_new
         env:
-          GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" "knock-knock-$GITHUB_REF_NAME.zip" --verify-tag --title "Knock Knock $GITHUB_REF_NAME" --notes-file notes.md
+          TAG: v${{ steps.version.outputs.number }}
+        run: gh release create "$TAG" dist/knock-knock.html dist/knock-knock-site.zip --target "$GITHUB_SHA" --title "Knock Knock $TAG" --notes-file dist/notes.md --latest

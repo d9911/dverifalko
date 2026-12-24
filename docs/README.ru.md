@@ -12,7 +12,7 @@
 
 **Как ваша дверь выглядит с улицы и из комнаты? Соберите её, постучите и узнайте, кто откроет. А потом включите калькулятор и посчитайте настоящие. 🚪**
 
-<a href="https://doors.d9911.org/"><img alt="Открыть сайт" src="https://img.shields.io/badge/%D0%9E%D1%82%D0%BA%D1%80%D1%8B%D1%82%D1%8C%20%D1%81%D0%B0%D0%B9%D1%82-1B3FAE?style=for-the-badge"></a> <a href="https://github.com/d9911/dverifalko/releases/latest"><img alt="Скачать" src="https://img.shields.io/badge/%D0%A1%D0%BA%D0%B0%D1%87%D0%B0%D1%82%D1%8C-181717?style=for-the-badge&amp;logo=github&amp;logoColor=white"></a>
+<a href="https://doors.d9911.org/"><img alt="Открыть сайт" src="https://img.shields.io/badge/%D0%9E%D1%82%D0%BA%D1%80%D1%8B%D1%82%D1%8C%20%D1%81%D0%B0%D0%B9%D1%82-1B3FAE?style=for-the-badge"></a> <a href="https://github.com/d9911/dverifalko/releases/latest/download/knock-knock.html"><img alt="Скачать" src="https://img.shields.io/badge/%D0%A1%D0%BA%D0%B0%D1%87%D0%B0%D1%82%D1%8C-181717?style=for-the-badge&amp;logo=github&amp;logoColor=white"></a>
 
 <a href="#что-умеет">Возможности</a> · <a href="#калькулятор">Калькулятор</a> · <a href="#запуск-у-себя">Запуск</a> · <a href="CHANGELOG.md">Журнал версий</a> · <a href="https://d9911.org/">Сайт автора</a>
 
@@ -43,7 +43,7 @@
 </tr>
 <tr>
 <td width="33%" valign="top"><h3>✈️ Отправка</h3>файл PDF, если браузер это умеет, ссылка для Telegram, копирование и печать</td>
-<td width="33%" valign="top"><h3>💾 Сохранённые двери</h3>до 12 дверей хранятся в вашем браузере; вся дверь помещается и в ссылку</td>
+<td width="33%" valign="top"><h3>💾 Память</h3>последняя дверь, смета, до 12 сохранённых дверей, тема, язык и ваша статистика остаются в браузере</td>
 <td width="33%" valign="top"><h3>🌙 День и ночь</h3>ночью загорается лампа над дверью; есть версия для телефона и управление с клавиатуры</td>
 </tr>
 </table>
@@ -137,7 +137,9 @@ flowchart LR
 
 ## Запуск у себя
 
-Нужен Node.js 22 или новее. Устанавливать и собирать ничего не надо; при первом запуске скачается Wrangler.
+Нужен Node.js 22 или новее. Устанавливать ничего не надо; при первом запуске скачается Wrangler.
+
+**Без Node.js и интернета:** скачайте [knock-knock.html](https://github.com/d9911/dverifalko/releases/latest/download/knock-knock.html) и откройте двойным щелчком.
 
 ```bash
 git clone https://github.com/d9911/dverifalko.git
@@ -150,6 +152,7 @@ npm run dev
 | `npm run dev` | сайт с рабочими заголовками |
 | `npm run check` | синтаксис и ссылки на файлы |
 | `npm test` | правила цены, ссылки, файла PDF, жильцов, сохранённых дверей и сметы |
+| `npm run build` | весь сайт в одном файле, `dist/knock-knock.html` |
 | `python3 -m http.server 8000` | простой запуск без Node.js: откройте http://localhost:8000 |
 
 ## Технологии
@@ -181,6 +184,7 @@ src/
   features/order/           цена по частям, кнопки PDF, Telegram, копирование, печать
   features/pdf/             страница PDF и сам файл
   features/saved/           сохранённые двери
+  features/stats/           статистика посетителя
   features/knock/           звуки стука и звонка
   features/language/        переводы: русский, английский, испанский
   features/theme/           день и ночь
@@ -202,19 +206,19 @@ flowchart LR
   A["Push в master"] --> B["Проверка и тесты"]
   A --> C["Cloudflare: doors.d9911.org"]
   A -.-> D["GitHub Pages, если включён"]
-  E["Тег v1.1.0"] --> F["Проверка и тесты"] --> G["Релиз с описанием и архивом"]
+  E["Новая версия в package.json"] --> F["Проверка и тесты"] --> G["Релиз с описанием и файлами"]
 ```
 
 - **Cloudflare**: основной адрес. Настройки и адрес записаны в `wrangler.jsonc`, список публикуемых файлов в `.assetsignore`. Команда публикации `npx wrangler deploy`.
 - **GitHub Pages**: по желанию, *Settings → Pages → Source → GitHub Actions*.
-- **Релизы** берут описание из [журнала версий](CHANGELOG.md).
+- **Релизы** появляются сами. Поднимите `version` в `package.json`, опишите её в [журнале версий](CHANGELOG.md) и сделайте push: тег, описание и файлы создаст `release.yml`.
 
 ## Полезно знать
 
 - Цены в игре учебные, а в калькуляторе примерные; это не предложение магазина.
 - Калькулятор не заменяет замерщика: проверьте проём перед заказом.
 - Страница в PDF — это картинка, поэтому текст в ней не выделяется. Ссылка работает.
-- Сохранённые двери живут в одном браузере и пропадут, если очистить его данные.
+- Двери, сметы, цены и статистика живут в одном браузере и пропадут, если очистить его данные.
 - Кнопка «Отправить PDF» видна только там, где браузер умеет делиться файлами.
 - Сайт проверен в Chromium; Safari, Firefox и настоящие телефоны пока не проверялись.
 

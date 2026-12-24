@@ -40,7 +40,7 @@ for (const file of files) {
   if (!pattern) continue;
   const text = readFileSync(file, 'utf8').replace(/<!--[\s\S]*?-->/g, '');
   for (const [, raw] of text.matchAll(pattern)) {
-    if (/^([a-z][a-z0-9+.-]*:|\/\/|#|\$\{)/i.test(raw)) continue;
+    if (/^([a-z][a-z0-9+.-]*:|\/\/|#)/i.test(raw) || raw.includes('${')) continue;
     const clean = decodeURI(raw.split(/[?#]/)[0]);
     if (!clean) continue;
     count += 1;

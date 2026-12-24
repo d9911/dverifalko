@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Тук-тук: конструктор дверей</title>
     <meta name="description" content="Соберите дверь: цвет, размер, ручка и аксессуары. Посмотрите на неё снаружи и изнутри, узнайте цену. Калькулятор считает двери по размерам проёма и вашему прайсу." />
+    <script src="src/app/early.js"></script>
     <link rel="stylesheet" href="src/fonts/fonts.css" />
     <link rel="stylesheet" href="src/app/styles/tokens.css" />
     <link rel="stylesheet" href="src/app/styles/base.css" />
@@ -16,6 +17,7 @@
     <link rel="stylesheet" href="src/features/guests/guests.css" />
     <link rel="stylesheet" href="src/features/order/order.css" />
     <link rel="stylesheet" href="src/features/saved/saved.css" />
+    <link rel="stylesheet" href="src/features/stats/stats.css" />
     <script type="module" src="src/app/main.js"></script>
     <meta name="theme-color" content="#2b8f8a" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
@@ -243,6 +245,18 @@
           <p class="saved__empty" data-saved-empty data-i18n="saved_empty">Здесь появятся двери, которые вы сохраните, скачаете в PDF или отправите.</p>
           <ul class="saved__list" data-saved></ul>
           <button class="button" type="button" data-save-door data-i18n="save_door">Сохранить эту дверь</button>
+        </section>
+
+        <section class="stats" aria-labelledby="stats-title">
+          <h2 id="stats-title" tabindex="-1" data-stats="title" data-i18n="stats">Ваша статистика</h2>
+          <dl class="stats__list">
+            <div><dt data-i18n="stats_knocks">Открыто дверей</dt><dd data-stats="knocks">0</dd></div>
+            <div><dt data-i18n="stats_random">Случайных дверей</dt><dd data-stats="random">0</dd></div>
+            <div><dt data-i18n="stats_files">Взято файлов</dt><dd data-stats="files">0</dd></div>
+          </dl>
+          <p class="stats__favourite" data-stats="favourite"></p>
+          <p class="stats__hint" data-i18n="stats_hint">Хранится только в этом браузере вместе с темой, языком, дверью и сметой.</p>
+          <button class="button" type="button" data-stats="reset" hidden></button>
         </section>
       </div>
     </main>

@@ -42,6 +42,7 @@ Every main colour has its own pair of walls, always from different parts of the 
 - Two modes share the page: a wide segmented switch at the top of the controls. In the working mode the column of controls grows to 46% of the width and the drawing shows sizes on dark labels instead of the lamp.
 - Yes and no are switches 52 by 30px with a round handle; by night the handle of the theme switch becomes a moon. Lists are custom: a button with a chevron and a panel with corners of 16px, rows of 44px and a tick at the chosen one. No native select boxes.
 - Lines of a calculation are plain rows with a thin line below: name, small note, amount on the right in tabular figures.
+- Statistics hang as three small oval enamel plates, the same as the main number, with a quiet caption below each.
 - Buttons have a thin line of 1.5px and corners of 14px.
 - Six residents stand in small arched doorways. A stranger is a pale silhouette; after the visit it gets its colours, and the last visitor has a ring.
 - Groups of controls are separated by space, not by cards. A colour is chosen on a small door; the name of the chosen colour stands next to the title of the group.

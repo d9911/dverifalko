@@ -1,13 +1,14 @@
 {
   "name": "knock-knock-doors",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "private": true,
-  "description": "A door configurator: both sides of the door, the price a calculator of estimates and a PDF made in the browser.",
+  "description": "A door configurator: both sides of the door, the price, a calculator of estimates and a PDF made in the browser.",
   "type": "module",
   "scripts": {
     "dev": "npx wrangler dev",
     "check": "node .github/scripts/check-site.mjs",
-    "test": "node --test"
+    "test": "node --test",
+    "build": "node .github/scripts/build-single.mjs"
   },
   "repository": {
     "type": "git",

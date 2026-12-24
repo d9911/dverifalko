@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.2.0 (2026-12-24)
+
+The site remembers where you stopped.
+
+- Statistics of this browser: opened and random doors, files taken away and the resident who opens most often. They can be cleared.
+- The last door of the game and the chosen door of the estimate come back after the page is closed.
+- A saved night no longer starts with a flash of the day.
+- The whole site in one file: download it and open it with a double click, even without the internet.
+
 ## 1.1.0 (2026-12-24)
 
 The site can now be used for real work: a calculator stands beside the game.

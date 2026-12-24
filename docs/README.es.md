@@ -12,7 +12,7 @@
 
 **¿Cómo se ve tu puerta desde la calle y desde la habitación? Créala, llama y mira quién abre. Después pasa a la calculadora y calcula las de verdad. 🚪**
 
-<a href="https://doors.d9911.org/"><img alt="Abrir el sitio" src="https://img.shields.io/badge/Abrir%20el%20sitio-1B3FAE?style=for-the-badge"></a> <a href="https://github.com/d9911/dverifalko/releases/latest"><img alt="Descargar" src="https://img.shields.io/badge/Descargar-181717?style=for-the-badge&amp;logo=github&amp;logoColor=white"></a>
+<a href="https://doors.d9911.org/"><img alt="Abrir el sitio" src="https://img.shields.io/badge/Abrir%20el%20sitio-1B3FAE?style=for-the-badge"></a> <a href="https://github.com/d9911/dverifalko/releases/latest/download/knock-knock.html"><img alt="Descargar" src="https://img.shields.io/badge/Descargar-181717?style=for-the-badge&amp;logo=github&amp;logoColor=white"></a>
 
 <a href="#qué-puede-hacer">Funciones</a> · <a href="#la-calculadora">Calculadora</a> · <a href="#ejecutar-en-local">Ejecutar</a> · <a href="CHANGELOG.md">Cambios</a> · <a href="https://d9911.org/">Sitio del autor</a>
 
@@ -43,7 +43,7 @@ De dónde salen 1,7 mil millones: 6 colores de hoja × 5 marcos × 6 manijas × 
 </tr>
 <tr>
 <td width="33%" valign="top"><h3>✈️ Compartir</h3>el archivo PDF si el navegador lo permite, un enlace para Telegram, copia e impresión</td>
-<td width="33%" valign="top"><h3>💾 Puertas guardadas</h3>hasta 12 puertas en tu navegador; la puerta entera cabe también en su enlace</td>
+<td width="33%" valign="top"><h3>💾 Memoria</h3>la última puerta, el presupuesto, hasta 12 puertas guardadas, el tema, el idioma y tu estadística se quedan en el navegador</td>
 <td width="33%" valign="top"><h3>🌙 Día y noche</h3>de noche se enciende la lámpara; hay versión para teléfono y control con teclado</td>
 </tr>
 </table>
@@ -137,7 +137,9 @@ Todo ocurre en el navegador. La puerta se escribe en la dirección después de `
 
 ## Ejecutar en local
 
-Necesitas Node.js 22 o posterior. No hay nada que instalar ni compilar; el primer inicio descarga Wrangler.
+Necesitas Node.js 22 o posterior. No hay nada que instalar; el primer inicio descarga Wrangler.
+
+**Sin Node.js ni internet:** descarga [knock-knock.html](https://github.com/d9911/dverifalko/releases/latest/download/knock-knock.html) y ábrelo con doble clic.
 
 ```bash
 git clone https://github.com/d9911/dverifalko.git
@@ -150,6 +152,7 @@ npm run dev
 | `npm run dev` | el sitio con las cabeceras de producción |
 | `npm run check` | sintaxis y referencias a archivos |
 | `npm test` | reglas del precio, del enlace, del archivo PDF, de los vecinos, de las puertas guardadas y del presupuesto |
+| `npm run build` | todo el sitio en un archivo, `dist/knock-knock.html` |
 | `python3 -m http.server 8000` | inicio simple sin Node.js: abre http://localhost:8000 |
 
 ## Tecnologías
@@ -181,6 +184,7 @@ src/
   features/order/           precio por partes, botones de PDF, Telegram, copia, impresión
   features/pdf/             la página PDF y el archivo
   features/saved/           puertas guardadas
+  features/stats/           estadística del visitante
   features/knock/           sonidos de la llamada y del timbre
   features/language/        traducciones: ruso, inglés, español
   features/theme/           día y noche
@@ -202,19 +206,19 @@ flowchart LR
   A["Push a master"] --> B["Comprobación y pruebas"]
   A --> C["Cloudflare: doors.d9911.org"]
   A -.-> D["GitHub Pages, si está activado"]
-  E["Etiqueta v1.1.0"] --> F["Comprobación y pruebas"] --> G["Versión con notas y archivo"]
+  E["Nueva versión en package.json"] --> F["Comprobación y pruebas"] --> G["Versión con notas y archivos"]
 ```
 
 - **Cloudflare** es la dirección principal. `wrangler.jsonc` guarda los ajustes y la dirección, `.assetsignore` indica qué se publica. El comando es `npx wrangler deploy`.
 - **GitHub Pages** es opcional: *Settings → Pages → Source → GitHub Actions*.
-- **Las versiones** toman sus notas de la [lista de cambios](CHANGELOG.md).
+- **Las versiones** aparecen solas. Sube `version` en `package.json`, descríbela en la [lista de cambios](CHANGELOG.md) y haz push: `release.yml` crea la etiqueta, las notas y los archivos.
 
 ## Conviene saber
 
 - Los precios del juego son de práctica y los de la calculadora, de ejemplo; no es una oferta de tienda.
 - La calculadora no sustituye al medidor: comprueba el hueco antes de pedir.
 - La página del PDF es una imagen, así que su texto no se puede seleccionar. El enlace funciona.
-- Las puertas guardadas viven en un navegador y desaparecen si borras sus datos.
+- Las puertas, los presupuestos, los precios y la estadística viven en un navegador y desaparecen si borras sus datos.
 - El botón «Enviar PDF» solo aparece donde el navegador puede compartir archivos.
 - El sitio se ha probado en Chromium; Safari, Firefox y teléfonos reales aún no se han comprobado.
 
