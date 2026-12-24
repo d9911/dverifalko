@@ -1,0 +1,107 @@
+.house {
+  display: grid;
+}
+
+.workshop {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: 1.5rem;
+  padding: 1.5rem var(--gutter) 3rem;
+}
+
+.settings {
+  display: flex;
+  width: 100%;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.intro {
+  max-width: 24ch;
+  font-size: clamp(1.35rem, 1.1rem + 1vw, 1.75rem);
+  font-weight: 650;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+#door-form {
+  outline: none;
+}
+
+.footer {
+  display: grid;
+  gap: 1rem;
+  padding: 1.5rem var(--gutter);
+  border-top: 8px solid var(--paint);
+  color: var(--muted);
+}
+
+.footer ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+}
+
+.footer a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+}
+
+.footer__bottom {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 1rem;
+}
+
+.footer__bottom > a {
+  justify-self: end;
+}
+
+.design-prompt {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+
+.design-prompt img {
+  display: block;
+  user-select: none;
+}
+
+.design-prompt [role='status'] {
+  position: absolute;
+  bottom: 100%;
+  width: max-content;
+  max-width: 70vw;
+  font-size: 0.875rem;
+}
+
+@media (min-width: 960px) {
+  .house {
+    grid-template-columns: minmax(0, 1fr) clamp(24rem, 34vw, 32rem);
+  }
+
+  .workshop {
+    border-left: 12px solid var(--paint);
+    transition: border-color 0.5s;
+  }
+}
+
+@media print {
+  .workshop {
+    border: 0;
+  }
+
+  .settings,
+  .intro,
+  #surprise,
+  #door-form,
+  .footer,
+  .knock {
+    display: none !important;
+  }
+}

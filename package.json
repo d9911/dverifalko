@@ -1,31 +1,26 @@
 {
-  "name": "dverifalko",
-  "version": "0.0.1",
-  "description": "",
-  "main": "script.js",
-  "author": {
-		"name": "Denis Gutsuliak",
-		"email": "d.99113@gmail.com",
-		"url": "https://t.me/d9911/"
-	},
-	"contributors": [
-		{
-			"name": "Denis Gutsuliak",
-			"email": "d.99113@gmail.com",
-			"url": "https://t.me/d9911/"
-		}
-	],
+  "name": "knock-knock-doors",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A door configurator: both sides of the door, the price and an order without a server.",
+  "type": "module",
   "scripts": {
-    "test": ""
+    "dev": "npx wrangler dev",
+    "check": "node .github/scripts/check-site.mjs",
+    "test": "node --test"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/denis991/dverifalko.git"
+    "url": "git+https://github.com/d9911/dverifalko.git"
   },
-  "keywords": [],
-  "license": "MIT",
+  "author": {
+    "name": "Denis Gutsuliak",
+    "email": "admin@d9911.org",
+    "url": "https://d9911.org/"
+  },
+  "license": "Apache-2.0",
   "bugs": {
-    "url": "https://github.com/denis991/dverifalko/issues"
+    "url": "https://github.com/d9911/dverifalko/issues"
   },
-  "homepage": "https://github.com/denis991/dverifalko#readme"
+  "homepage": "https://doors.d9911.org/"
 }

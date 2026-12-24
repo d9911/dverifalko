@@ -165,8 +165,8 @@ const submitButton = document.getElementById('submit-button');
 // Функция для отправки сообщения боту в Telegram
 async function sendToTelegramBot() {
 	// const chatId = '@dverifalko'; // Замените на имя вашего канала
-	const chatId = '215140425'; // Замените на имя вашего канала //526912355
-	const botToken = '5953868106:AAEToSwGXNBHAPGpu3bVaFPmB5wlp1T-H88';
+	const chatId = 'REMOVED';
+	const botToken = 'REMOVED';
 	const url = 'https://api.telegram.org/bot' + botToken;
 	const selectedDoorAccessoriesReturn = updateSelectedAccessories()
 		? updateSelectedAccessories()

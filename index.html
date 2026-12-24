@@ -1,155 +1,152 @@
 <!DOCTYPE html>
-<html>
-	<head>
-		<meta charset="UTF-8" />
-		<title>Двери</title>
-		<link rel="stylesheet" href="styles.css" />
-	</head>
-	<body>
-		<div class="container">
-			<h1>Конструктор дверей</h1>
-			<header class="header">
-				<div class="door" id="door">
-					<div class="door-outer" id="outer-door">
-						<!-- // цвет покраски -->
-						<div class="door-color-paint"></div>
-						<!-- // цвет пленки -->
-						<div class="door-color-film"></div>
-						<!-- // расположенеи ручки -->
-						<div class="door-opening">
-							<!-- // цвет ручки -->
-							<div class="door-color-handle"></div>
-						</div>
-						<span class="door-title"> Вид снаружи</span>
-					</div>
-					<div class="door-inner" id="inner-door">
-						<!-- // цвет покраски -->
-						<div class="door-color-paint"></div>
-						<!-- // цвет пленки -->
-						<div class="door-color-film"></div>
-						<!-- // расположенеи ручки  -->
-						<div class="door-opening mirror">
-							<!-- // цвет ручки -->
-							<div class="door-color-handle"></div>
-						</div>
-						<span class="door-title"> Вид изнутри</span>
-					</div>
-				</div>
-				<div class="parameters">
-					<div class="parameter">
-						<!-- /*цвет покраски -> рамка двери  */ -->
-						<label for="color-paint">Цвет покраски:</label>
-						<select id="color-paint" class="select">
-							<option value="green">Зеленый</option>
-							<option value="red">Красный</option>
-							<option value="blue">Синий</option>
-							<option value="yellow">Желтый</option>
-							<option value="black">Черный</option>
-						</select>
-					</div>
-					<div class="parameter">
-						<!-- /*цвет цвет пленки -> цвет двери */ -->
-						<label for="color-film">Цвет пленки:</label>
-						<select id="color-film" class="select">
-							<option value="#FDDCD7">Розовое золото</option>
-							<option value="white">Белый</option>
-							<option value="silver">Серебряный</option>
-							<option value="gold">Золотой</option>
-							<option value="black">Черный</option>
-							<option value="red">Красный</option>
-						</select>
-					</div>
-					<div class="parameter">
-						<label for="color-handle">Цвет ручки:</label>
-						<select id="color-handle" class="select">
-							<option value="#90D3A0">Зеленый</option>
-							<option value="#9EA3A8">Хром</option>
-							<option value="#E1C16E">Латунь</option>
-							<option value="#cc6633">Бронза</option>
-							<option value="black">Черный</option>
-							<option value="white">Белый</option>
-						</select>
-					</div>
-					<div class="parameter">
-						<label for="width">Ширина см:</label>
-						<input id="width" type="number" min="50" max="300" step="1" value="60" />
-					</div>
-					<div class="parameter">
-						<label for="height">Высота см:</label>
-						<input id="height" type="number" min="100" max="300" step="1" value="200" />
-					</div>
-					<div class="parameter">
-						<!-- 	align-items: flex-end; или 	align-items: flex-start; -->
-						<label for="opening">Открывание:</label>
-						<select id="opening" class="select">
-							<option value="left">Левое</option>
-							<option value="right">Правое</option>
-						</select>
-					</div>
-					<div class="parameter">
-						<div class="tooltip">
-							<label for="accessories">Аксессуары:</label>
-							<span class="tooltiptext"
-								>Для выбора нескольких аксессуаров зажмите ⌘ Command или Ctrl</span
-							>
-						</div>
-						<div class="select-wrapper" id="select-wrapper">
-							<select id="accessories" class="select" multiple>
-								<option custom-attribute="3000" data-price="3000" value="lock">
-									Дополнительный замок
-								</option>
-								<option custom-attribute="4000" data-price="4000" value="handle-set">
-									Набор ручек
-								</option>
-								<option custom-attribute="500" data-price="500" value="peephole">Глазок</option>
-								<option custom-attribute="1800" data-price="1800" value="doorbell">
-									Дверной звонок
-								</option>
-								<option custom-attribute="2000" data-price="2000" value="hinges">Петли</option>
-							</select>
-							<div class="dropdown-btns">
-								<button id="show-btn" onclick="showOptions()">Показать</button>
-								<button id="hide-btn" onclick="hideOptions()">Скрыть</button>
-							</div>
-						</div>
-					</div>
-					<div class="parameter">
-						<label for="selected-accessories">Выбранные аксессуары:</label>
-						<input id="selected-accessories" type="text" readonly />
-					</div>
-				</div>
-			</header>
-			<div class="output">
-				<div class="price">
-					<p>Итоговая сумма: <span id="total-price">0</span> руб.</p>
-				</div>
-				<button id="submit-button">Отправить комплектацию</button>
-				<div class="tooltip successful-shipment">
-					<span class="tooltiptext se" id="success-tooltip">Сообщение успешно отправлено</span>
-				</div>
-			</div>
-		</div>
-		<footer id="footer">
-			<div class="container">
-				<div class="description">
-					<h4>Описание сайта</h4>
-					<p>
-						На нашем сайте вы можете легко и точно рассчитать размеры дверей для вашего помещения.
-						Просто укажите параметры, и мы предоставим вам рекомендацию по оптимальному размеру
-						двери. Наш бот готов помочь вам!
-					</p>
-				</div>
-				<div class="description">
-					<h4>Website Description</h4>
-					<p>
-						On our website, you can easily and accurately calculate the dimensions of doors for your
-						space. Simply provide the parameters, and we will provide you with a recommendation for
-						the optimal door size. Our bot is ready to assist you!
-					</p>
-				</div>
-			</div>
-		</footer>
+<html lang="ru" data-theme="day">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Тук-тук: конструктор дверей</title>
+    <meta name="description" content="Соберите дверь: цвет, размер, ручка и аксессуары. Посмотрите на неё снаружи и изнутри, узнайте цену и поделитесь ссылкой." />
+    <link rel="stylesheet" href="src/fonts/fonts.css" />
+    <link rel="stylesheet" href="src/app/styles/tokens.css" />
+    <link rel="stylesheet" href="src/app/styles/base.css" />
+    <link rel="stylesheet" href="src/app/styles/layout.css" />
+    <link rel="stylesheet" href="src/features/door-scene/scene.css" />
+    <link rel="stylesheet" href="src/features/configurator/ui/form.css" />
+    <link rel="stylesheet" href="src/features/order/order.css" />
+    <script type="module" src="src/app/main.js"></script>
+    <meta name="theme-color" content="#2b8f8a" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="canonical" href="https://doors.d9911.org/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Тук-тук: конструктор дверей" />
+    <meta property="og:description" content="Соберите дверь, посмотрите на неё с обеих сторон и узнайте цену." />
+    <meta property="og:url" content="https://doors.d9911.org/" />
+    <meta property="og:image" content="https://doors.d9911.org/src/img/social.png" />
+    <meta property="og:image:alt" content="Дверь с улицы и та же дверь из комнаты" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="src/img/icon.svg" type="image/svg+xml" />
+    <link rel="icon" href="src/img/icon-48x48.png" type="image/png" sizes="48x48" />
+    <link rel="apple-touch-icon" href="src/img/icon-192x192.png" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Тук-тук",
+        "alternateName": "Knock Knock",
+        "url": "https://doors.d9911.org/",
+        "description": "Конструктор дверей: цвет, размер, ручка, аксессуары и цена.",
+        "applicationCategory": "DesignApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requires JavaScript.",
+        "inLanguage": ["ru", "en", "es"],
+        "isAccessibleForFree": true
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#door-form" data-i18n="skip">К настройкам двери</a>
+    <main class="house">
+      <div class="scene">
+        <header class="plates">
+          <h1 class="sign" data-i18n="site_title">Тук-тук</h1>
+          <p class="number"><span class="sr-only" data-i18n="price_label">Цена двери</span> <output data-price></output></p>
+        </header>
+        <div class="wall wall--street">
+          <svg data-side="outside" role="img"></svg>
+          <p class="wall__name" data-i18n="outside">Снаружи</p>
+        </div>
+        <div class="wall wall--room">
+          <svg data-side="inside" role="img"></svg>
+          <p class="wall__name" data-i18n="inside">Изнутри</p>
+        </div>
+        <button class="button button--main knock" id="knock" type="button"></button>
+      </div>
 
-		<script src="script.js"></script>
-	</body>
+      <div class="workshop">
+        <div class="settings">
+          <label><span class="sr-only" data-i18n="language">Язык</span>
+            <select class="button" id="language">
+              <option value="ru">Русский</option>
+              <option value="en">English</option>
+              <option value="es">Español</option>
+            </select>
+          </label>
+          <button class="button" id="theme" type="button"></button>
+        </div>
+
+        <p class="intro" data-i18n="intro">Соберите дверь, посмотрите на неё с обеих сторон и узнайте цену.</p>
+        <noscript><p data-i18n="noscript">Для конструктора нужен JavaScript.</p></noscript>
+        <button class="button" id="surprise" type="button" data-i18n="surprise">Случайная дверь</button>
+
+        <form id="door-form" tabindex="-1">
+          <fieldset>
+            <legend><span data-i18n="film">Цвет полотна</span> <span class="chosen" data-chosen="film"></span></legend>
+            <div class="swatches" data-group="film"></div>
+          </fieldset>
+          <fieldset>
+            <legend><span data-i18n="paint">Цвет рамы</span> <span class="chosen" data-chosen="paint"></span></legend>
+            <div class="swatches" data-group="paint"></div>
+          </fieldset>
+          <fieldset>
+            <legend><span data-i18n="handle">Цвет ручки</span> <span class="chosen" data-chosen="handle"></span></legend>
+            <div class="swatches" data-group="handle"></div>
+          </fieldset>
+          <fieldset>
+            <legend data-i18n="size">Размер</legend>
+            <div class="size">
+              <label for="width" data-i18n="width">Ширина</label>
+              <input id="width" type="range" data-size="width" />
+              <span><input type="number" inputmode="numeric" data-size="width" data-i18n-label="width_exact" /> <span data-i18n="cm">см</span></span>
+            </div>
+            <div class="size">
+              <label for="height" data-i18n="height">Высота</label>
+              <input id="height" type="range" data-size="height" />
+              <span><input type="number" inputmode="numeric" data-size="height" data-i18n-label="height_exact" /> <span data-i18n="cm">см</span></span>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend data-i18n="opening">Открывание</legend>
+            <div class="sides" data-group="opening"></div>
+          </fieldset>
+          <fieldset>
+            <legend data-i18n="extras">Аксессуары</legend>
+            <div data-group="extras"></div>
+          </fieldset>
+        </form>
+
+        <section class="order" aria-labelledby="order-title">
+          <h2 id="order-title" data-i18n="order">Ваша дверь</h2>
+          <dl class="order__details" data-order-details></dl>
+          <dl class="order__lines" data-price-lines></dl>
+          <p class="order__total"><span data-i18n="total">Итого</span> <strong data-total></strong></p>
+          <p class="order__note" data-i18n="demo_note">Цены учебные, это не предложение магазина.</p>
+          <div class="order__actions">
+            <a class="button button--main" data-telegram target="_blank" rel="noopener" data-i18n="send_telegram">Отправить в Telegram</a>
+            <button class="button" type="button" data-copy-order data-i18n="copy_order">Скопировать описание</button>
+            <button class="button" type="button" data-copy-link data-i18n="copy_link">Скопировать ссылку</button>
+            <button class="button" type="button" data-print data-i18n="print">Распечатать</button>
+          </div>
+          <p class="order__status" data-order-status role="status"></p>
+        </section>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <nav aria-label="Ссылки проекта" data-i18n-label="footer_nav">
+        <ul>
+          <li><a href="https://github.com/d9911/dverifalko/issues" data-i18n="footer_reviews">Отзывы</a></li>
+          <li><a href="https://github.com/d9911/dverifalko/commits" data-i18n="footer_history">История проекта</a></li>
+          <li><a href="https://github.com/d9911/dverifalko#readme" data-i18n="footer_docs">Документация</a></li>
+        </ul>
+      </nav>
+      <div class="footer__bottom">
+        <p>© 2023–<time datetime="2026" data-current-year>2026</time></p>
+        <div class="design-prompt">
+          <div data-design-spot aria-hidden="true"><img src="src/img/icon.svg" width="28" height="28" alt="" draggable="false" /></div>
+          <p data-design-status role="status"></p>
+        </div>
+        <a href="https://d9911.org/" rel="author">Denis Gutsuliak</a>
+      </div>
+    </footer>
+  </body>
 </html>

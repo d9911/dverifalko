@@ -1,0 +1,130 @@
+#door-form {
+  display: grid;
+  width: 100%;
+  gap: 1.75rem;
+}
+
+legend {
+  margin-bottom: 0.6rem;
+  padding: 0;
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.chosen {
+  margin-left: 0.35rem;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.swatches {
+  display: grid;
+  max-width: 24rem;
+  padding: 6px 0;
+  grid-template-columns: repeat(6, 1fr);
+}
+
+.swatch {
+  position: relative;
+  display: grid;
+  min-height: 56px;
+  place-items: center;
+}
+
+.swatch input,
+.side input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+/* A dab is a small door, so the choice looks like the thing it changes. */
+.swatch__dab {
+  width: 34px;
+  height: 50px;
+  border: 2px solid var(--control-line);
+  border-radius: 3px;
+  background: radial-gradient(circle at 78% 54%, #141a3a 0 2.6px, #ffffff 2.6px 3.6px, transparent 3.6px) var(--dab);
+}
+
+.swatch input:checked + .swatch__dab {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.swatch:has(:focus-visible),
+.side:has(:focus-visible) {
+  outline: 3px solid var(--action);
+  outline-offset: 2px;
+}
+
+.size {
+  display: grid;
+  min-height: 48px;
+  grid-template-columns: 5rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.size [type='range'] {
+  width: 100%;
+  height: 44px;
+  margin: 0;
+  accent-color: var(--action);
+}
+
+.size [type='number'] {
+  width: 4.6rem;
+  min-height: 44px;
+  padding: 0 0.5rem;
+  border: 2px solid var(--control-line);
+  border-radius: 6px;
+  background: transparent;
+  font-weight: 700;
+}
+
+.sides {
+  display: grid;
+  max-width: 22rem;
+  grid-template-columns: 1fr 1fr;
+  border: 2px solid var(--control-line);
+  border-radius: 6px;
+}
+
+.side {
+  position: relative;
+  display: grid;
+  min-height: 44px;
+  place-items: center;
+  font-weight: 600;
+}
+
+.side:has(:checked) {
+  background: var(--ink);
+  color: var(--surface);
+}
+
+.extra {
+  display: grid;
+  min-height: 48px;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 0.75rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.extra input {
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  accent-color: var(--action);
+}
+
+.extra__price {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}

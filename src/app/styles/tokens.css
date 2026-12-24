@@ -1,0 +1,44 @@
+/* The colours of the door and of its house are set by src/features/door-scene; these are the values of the first moment. */
+:root {
+  --paint: #1f7a4d;
+  --film: #fddcd7;
+  --handle: #90d3a0;
+  --street-day: #2b8f8a;
+  --room-day: #f4b740;
+
+  --street: var(--street-day);
+  --room: var(--room-day);
+  --surface: color-mix(in srgb, var(--street-day) 7%, #ffffff);
+  --ink: #141a3a;
+  --muted: #474d6b;
+  --line: color-mix(in srgb, var(--ink) 22%, var(--surface));
+  --control-line: color-mix(in srgb, var(--ink) 58%, var(--surface));
+  --action: #1b3fae;
+  --action-ink: #ffffff;
+  --enamel: #1b3fae;
+  --light: 0;
+
+  --display: 'Unbounded', system-ui, sans-serif;
+  --font: 'Onest', system-ui, sans-serif;
+  --gutter: clamp(1.25rem, 3vw, 2.75rem);
+  color-scheme: light;
+}
+
+:root[data-theme='night'] {
+  --street: color-mix(in srgb, var(--street-day) 38%, #0d1338);
+  --room: color-mix(in srgb, var(--room-day) 62%, #2a1740);
+  --surface: color-mix(in srgb, var(--street-day) 9%, #11173a);
+  --ink: #f3f4ff;
+  --muted: #bcc2e2;
+  --action: #ffd166;
+  --action-ink: #141a3a;
+  --light: 1;
+  color-scheme: dark;
+}
+
+@media (prefers-contrast: more) {
+  :root[data-theme] {
+    --line: var(--control-line);
+    --muted: var(--ink);
+  }
+}
