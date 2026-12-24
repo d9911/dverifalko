@@ -24,20 +24,23 @@ Every main colour has its own pair of walls, always from different parts of the 
 
 ## Drawing
 
-- Flat SVG without gradients, shadows and textures. One unit is one centimetre, so a cat, a plant and an umbrella show the true size of the door.
+- Flat SVG without gradients and textures. The only shadow is one hard, pale shape beside the frame. One unit is one centimetre, so a cat, a plant and an umbrella show the true size of the door.
 - Walls have a darker lower part 58 units high with a light edge. The room has wallpaper of wide soft stripes.
+- The frame is thin, 4.5 units, with rounded upper corners; panels and steps have small radii, outlines are pale. Nothing in the drawing has a heavy black contour.
 - Light and depth come from transparent dark blue, `rgb(12 16 48)` at 7 to 30%.
 
 ## Typography
 
 - Unbounded for the plates and one heading; Onest for everything else. Both are SIL OFL with Latin and Cyrillic; host them with the project.
-- Name `clamp(1.15rem, min(4.4vw, 7svh), 4rem)` at weight 800, introduction 1.35 to 1.75rem, group titles 1.125rem, body 1rem. Sentence case.
+- Name `clamp(1.15rem, min(3.6vw, 6svh), 3.25rem)` at weight 700, introduction 1.35 to 1.75rem, group titles 1.125rem, body 1rem. Sentence case.
 
 ## Layout
 
-- Wide screen: the house takes the free width and the full height and stays in place; a column of controls 24 to 32rem wide scrolls beside it, behind a jamb 12px thick in the colour of the frame.
-- Phone: the house takes 54% of the height and stays on top while the controls scroll.
-- Two enamel plates hang on the street wall: a rectangular one with the name, an oval one with the main number of the page. Both are blue with a white line inside the edge.
+- Wide screen: the house takes the free width and the full height and stays in place; a column of controls 24 to 32rem wide scrolls beside it and lies over the house like a sheet of paper with corners of 28px.
+- Phone: the house takes 54% of the height, has lower corners of 24px and stays on top while the controls scroll.
+- Two enamel plates hang on the street wall: a rectangular one with the name, an oval one with the main number of the page. Both are blue with a thin white line inside the edge and soft corners.
+- Buttons have a thin line of 1.5px and corners of 14px.
+- Six residents stand in small arched doorways. A stranger is a pale silhouette; after the visit it gets its colours, and the last visitor has a ring.
 - Groups of controls are separated by space, not by cards. A colour is chosen on a small door; the name of the chosen colour stands next to the title of the group.
 
 ## Motion

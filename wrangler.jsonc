@@ -1,6 +1,8 @@
 {
   "name": "doors",
   "compatibility_date": "2026-12-22",
+  // The first deploy connects this hostname to the site; no DNS record is needed beforehand.
+  "routes": [{ "pattern": "doors.d9911.org", "custom_domain": true }],
   "assets": {
     "directory": "."
   }

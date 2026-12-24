@@ -1,30 +1,57 @@
 import { HOUSES } from './palettes.js';
+import { paintScene } from './picture.js';
 import { RESIDENTS } from './residents.js';
 
 const VIEW = { width: 320, height: 400, floor: 330 };
-const FRAME = 8;
+const FRAME = 4.5;
 const FAR = 2000;
 
 /** One scale for both sides. All lengths below are centimetres, so things near the door show its true size. */
 const getScale = ({ width, height }) => Math.min(1.34, 296 / (height + 20), 300 / (width + 80));
 
-function drawLeaf({ width: w, height: h, extras }, side, isInside) {
+/** The surface of the leaf. The middle of the glass is where the peephole goes, so the bars cross there. */
+function drawSurface({ width: w, height: h, model }) {
+  const inset = Math.min(12, w * 0.16);
+  const upper = h * 0.42;
+  const left = -w / 2 + inset + 2;
+  const wide = w - 2 * inset - 4;
+  const panel = (y, height) => `<rect class="panel" x="${left}" y="${y}" width="${wide}" height="${height}" rx="5"/>`;
+  const film = `<rect class="leaf__film" x="${-w / 2}" y="${-h}" width="${w}" height="${h}" rx="2"/>`;
+  const low = panel(-h + upper + 8, h - upper - inset - 8);
+  if (model === 'planks') {
+    const count = Math.max(3, Math.round(w / 15));
+    const seams = Array.from({ length: count - 1 }, (_, index) => `M${-w / 2 + ((index + 1) * w) / count} ${-h + 2}V-2`).join('');
+    const bar = (part) => `<rect class="bar" x="${-w / 2 + 4}" y="${-h * part - 6}" width="${w - 8}" height="12" rx="4"/>`;
+    return `${film}<path class="seam" d="${seams}"/>${bar(0.86)}${bar(0.16)}`;
+  }
+  if (model === 'glass') {
+    const top = -h + inset;
+    const tall = upper - inset;
+    const middle = -h * 0.76;
+    return `
+      <path class="leaf__film" fill-rule="evenodd" d="M${-w / 2} ${-h}h${w}v${h}h${-w}zM${left} ${top}v${tall}h${wide}v${-tall}z"/>
+      <rect class="glass" x="${left}" y="${top}" width="${wide}" height="${tall}"/>
+      <path class="glare" d="M${left} ${top + tall * 0.62}L${left + wide * 0.62} ${top}h${wide * 0.2}L${left} ${top + tall * 0.82}z"/>
+      <rect class="leaf__film" x="-3.5" y="${top}" width="7" height="${tall}"/>
+      <rect class="leaf__film" x="${left}" y="${middle - 3.5}" width="${wide}" height="7"/>
+      <rect class="pane" x="${left}" y="${top}" width="${wide}" height="${tall}" rx="1"/>${low}`;
+  }
+  return `${film}${panel(-h + inset, upper - inset)}${low}`;
+}
+
+function drawLeaf(door, side, isInside) {
+  const { width: w, height: h, extras } = door;
   const has = (name) => extras.includes(name);
   const toEdge = side === 'left' ? -1 : 1;
   const handleX = toEdge * (w / 2 - 8);
   const handleY = -Math.min(100, h * 0.5);
-  const inset = Math.min(12, w * 0.16);
-  const panel = (y, height) =>
-    `<rect class="panel" x="${-w / 2 + inset + 4}" y="${y}" width="${w - 2 * inset - 8}" height="${height}" rx="2"/>`;
-  const upper = h * 0.42;
   const lever = `<rect class="metal" x="${handleX - 3}" y="${handleY - 8}" width="6" height="20" rx="3"/>
     <rect class="metal" x="${toEdge < 0 ? handleX - 2 : handleX - 14}" y="${handleY - 2.5}" width="16" height="5" rx="2.5"/>`;
   const set = `<rect class="metal" x="${handleX - 3.5}" y="${handleY - 30}" width="7" height="60" rx="3.5"/>
     <rect class="metal metal--low" x="${handleX - toEdge * 5 - 2}" y="${handleY - 24}" width="4" height="48" rx="2"/>`;
   const hinges = [0.1, 0.5, 0.9].map((part) => `<rect class="metal" x="${-toEdge * (w / 2) - 2.5}" y="${-h * part - 7}" width="5" height="14" rx="1.5"/>`);
   return `
-    <rect class="leaf__film" x="${-w / 2}" y="${-h}" width="${w}" height="${h}"/>
-    ${panel(-h + inset, upper - inset)}${panel(-h + upper + 8, h - upper - inset - 8)}
+    ${drawSurface(door)}
     ${has('handle-set') ? set : lever}
     ${has('lock') ? `<circle class="metal" cx="${handleX}" cy="${handleY - 42}" r="4.2"/><path class="keyhole" d="M${handleX - 1} ${handleY - 43}h2l.6 4h-3.2z"/>` : ''}
     ${has('peephole') ? `<circle class="metal" cx="0" cy="${-h * 0.76}" r="3.4"/><circle class="keyhole" cx="0" cy="${-h * 0.76}" r="${isInside ? 1 : 1.9}"/>` : ''}
@@ -50,8 +77,9 @@ function drawSide(door, side, isInside, resident) {
       <rect class="dado" x="${-FAR}" y="-58" width="${2 * FAR}" height="58"/>
       <rect class="dado__edge" x="${-FAR}" y="-62" width="${2 * FAR}" height="5"/>
       <rect class="ground" x="${-FAR}" y="0" width="${2 * FAR}" height="${FAR}"/>
-      ${isInside ? '' : `<path class="light" d="M${-w / 2 - 34} 0L-9 ${-h - 32}h18L${w / 2 + 34} 0z"/>`}
-      <rect class="frame" x="${-nearFrame}" y="${-h - FRAME}" width="${2 * nearFrame}" height="${h + FRAME}"/>
+      ${isInside ? '' : `<path class="light" d="M${-w / 2 - 34} 0L-9 ${-h - 22}h18L${w / 2 + 34} 0z"/>`}
+      <path class="shade" d="M${nearFrame - 4} ${-h - FRAME + 5}q12 3 12 12V0h-12z"/>
+      <path class="frame" d="M${-nearFrame} 0V${-h}q0 ${-FRAME} ${FRAME} ${-FRAME}H${w / 2}q${FRAME} 0 ${FRAME} ${FRAME}V0z"/>
       <g clip-path="url(#${isInside ? 'in' : 'out'}-way)">
         <rect class="beyond" x="${-w / 2}" y="${-h}" width="${w}" height="${h}"/>
         <rect class="beyond__floor" x="${-w / 2}" y="-16" width="${w}" height="16"/>
@@ -59,7 +87,7 @@ function drawSide(door, side, isInside, resident) {
       </g>
       <clipPath id="${isInside ? 'in' : 'out'}-way"><rect x="${-w / 2}" y="${-h}" width="${w}" height="${h}"/></clipPath>
       <g transform="translate(${hingeX} 0)"><g class="leaf leaf--${side}"><g transform="translate(${-hingeX} 0)">${drawLeaf(door, side, isInside)}</g></g></g>
-      ${isInside ? `<path class="rug" d="M${-w / 2 - 6} 6h${w + 12}l12 16H${-w / 2 - 18}z"/>` : `<rect class="step" x="${-nearFrame - 6}" y="0" width="${2 * nearFrame + 12}" height="9"/>`}
+      ${isInside ? `<path class="rug" d="M${-w / 2 - 6} 6h${w + 12}l12 16H${-w / 2 - 18}z"/>` : `<rect class="step" x="${-nearFrame - 6}" y="0" width="${2 * nearFrame + 12}" height="9" rx="3"/>`}
       ${isInside ? '' : `<path class="lamp" d="M-10 ${-h - 22}h20l-5-11H-5z"/><rect class="lamp" x="-1.5" y="${-h - 40}" width="3" height="9"/><circle class="bulb" cx="0" cy="${-h - 21}" r="4.5"/>`}
       ${!isInside && extras.includes('doorbell') ? `<rect class="bell" x="${bellX - 5}" y="${bellY - 9}" width="10" height="18" rx="3"/><circle class="metal" cx="${bellX}" cy="${bellY}" r="3"/>` : ''}
       ${isInside ? umbrella(-toHandle * (nearFrame + 22)) : pot(-toHandle * (nearFrame + 20))}
@@ -69,7 +97,7 @@ function drawSide(door, side, isInside, resident) {
 export function createScene({ root, onKnock }) {
   const outside = root.querySelector('[data-side="outside"]');
   const inside = root.querySelector('[data-side="inside"]');
-  let visitor = -1;
+  let visitor = 'cat';
   let shape = '';
   let current;
 
@@ -83,7 +111,7 @@ export function createScene({ root, onKnock }) {
 
   function draw() {
     const { door, look } = current;
-    outside.innerHTML = drawSide(door, look.outsideHandle, false, RESIDENTS[Math.max(0, visitor)]);
+    outside.innerHTML = drawSide(door, look.outsideHandle, false, RESIDENTS[visitor]);
     inside.innerHTML = drawSide(door, look.insideHandle, true);
   }
 
@@ -97,20 +125,22 @@ export function createScene({ root, onKnock }) {
       outside.setAttribute('aria-label', look.labels.outside);
       inside.setAttribute('aria-label', look.labels.inside);
       // Only a new shape needs a new drawing; colours change smoothly in CSS.
-      const nextShape = JSON.stringify([door.width, door.height, door.opening, door.extras]);
+      const nextShape = JSON.stringify([door.width, door.height, door.opening, door.extras, door.model]);
       if (nextShape === shape) return;
       shape = nextShape;
       draw();
     },
     isOpen: () => root.classList.contains('is-open'),
-    shake() {
-      visitor = (visitor + 1) % RESIDENTS.length;
+    shake(resident) {
+      visitor = resident;
       draw();
       root.classList.remove('is-knocked');
       void root.offsetWidth;
       root.classList.add('is-knocked');
     },
     open: () => root.classList.add('is-open'),
+    /** Both sides of the closed door on one canvas. */
+    picture: (height) => paintScene([outside, inside], VIEW, height),
     close: () => root.classList.remove('is-open', 'is-knocked'),
   };
 }

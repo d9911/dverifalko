@@ -30,11 +30,21 @@
   outline: none;
 }
 
+.workshop h2 {
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.workshop section {
+  width: 100%;
+}
+
+
 .footer {
   display: grid;
   gap: 1rem;
   padding: 1.5rem var(--gutter);
-  border-top: 8px solid var(--paint);
+  border-top: 1px solid var(--line);
   color: var(--muted);
 }
 
@@ -86,20 +96,25 @@
   }
 
   .workshop {
-    border-left: 12px solid var(--paint);
-    transition: border-color 0.5s;
+    position: relative;
+    z-index: 3;
+    margin-left: -28px;
+    border-radius: 28px 0 0 28px;
+    background: var(--surface);
   }
 }
 
 @media print {
   .workshop {
-    border: 0;
+    margin: 0;
   }
 
   .settings,
   .intro,
   #surprise,
   #door-form,
+  .guests,
+  .saved,
   .footer,
   .knock {
     display: none !important;

@@ -1,0 +1,35 @@
+name: Release
+
+# A pushed tag such as v1.0.0 becomes a GitHub release: notes from docs/CHANGELOG.md and an archive of the site.
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - name: The tag is the version of package.json
+        run: test "$GITHUB_REF_NAME" = "v$(node -p "require('./package.json').version")"
+      - run: npm run check
+      - run: npm test
+      - name: Notes of this version
+        run: |
+          awk -v version="${GITHUB_REF_NAME#v}" '
+            /^## / { found = ($2 == version); next }
+            found
+          ' docs/CHANGELOG.md > notes.md
+          grep -q '[^[:space:]]' notes.md
+      - name: Archive of the site
+        run: zip -r "knock-knock-$GITHUB_REF_NAME.zip" index.html src LICENSE -x '*.test.js'
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" "knock-knock-$GITHUB_REF_NAME.zip" --verify-tag --title "Knock Knock $GITHUB_REF_NAME" --notes-file notes.md

@@ -7,6 +7,7 @@
   min-height: 330px;
   grid-template-columns: 1fr 1fr;
   overflow: hidden;
+  border-radius: 0 0 24px 24px;
 }
 
 .wall {
@@ -58,7 +59,7 @@
 
 .sign,
 .number {
-  border: 3px solid #ffffff;
+  border: 2px solid rgb(255 255 255 / 0.85);
   background: var(--enamel);
   box-shadow: 0 0 0 4px var(--enamel);
   color: #ffffff;
@@ -70,8 +71,9 @@
 .sign {
   margin: 4px;
   padding: 0.45em 0.6em 0.5em;
-  font-size: clamp(1.15rem, min(4.4vw, 7svh), 4rem);
-  font-weight: 800;
+  border-radius: 0.36em;
+  font-size: clamp(1.15rem, min(3.6vw, 6svh), 3.25rem);
+  font-weight: 700;
   letter-spacing: -0.03em;
 }
 
@@ -119,6 +121,34 @@
   transition: fill 0.5s;
 }
 
+.shade {
+  fill: rgb(12 16 48 / 0.12);
+}
+
+.seam {
+  fill: none;
+  stroke: rgb(12 16 48 / 0.2);
+  stroke-width: 1.2;
+}
+
+.bar {
+  fill: rgb(12 16 48 / 0.13);
+}
+
+.glass {
+  fill: rgb(255 255 255 / 0.28);
+}
+
+.glare {
+  fill: rgb(255 255 255 / 0.4);
+}
+
+.pane {
+  fill: none;
+  stroke: rgb(12 16 48 / 0.22);
+  stroke-width: 1;
+}
+
 .leaf__film {
   fill: var(--film);
   transition: fill 0.5s;
@@ -126,14 +156,14 @@
 
 .panel {
   fill: rgb(12 16 48 / 0.07);
-  stroke: rgb(12 16 48 / 0.28);
+  stroke: rgb(12 16 48 / 0.16);
   stroke-width: 1;
 }
 
 .metal {
   fill: var(--handle);
-  stroke: #141a3a;
-  stroke-width: 1;
+  stroke: rgb(20 26 58 / 0.75);
+  stroke-width: 0.8;
   transition: fill 0.5s;
 }
 
@@ -265,6 +295,7 @@
   .scene {
     height: 100svh;
     min-height: 520px;
+    border-radius: 0;
   }
 
   .knock {
@@ -281,7 +312,7 @@
   }
 
   .wall--room .wall__name {
-    right: 2.25rem;
+    right: 4rem;
   }
 }
 

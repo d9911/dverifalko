@@ -1,4 +1,4 @@
-import { EXTRAS, FILMS, HANDLES, LIMITS, OPENINGS, PAINTS, clampSize } from '../domain/door.js';
+import { EXTRAS, FILMS, HANDLES, LIMITS, MODELS, OPENINGS, PAINTS, clampSize } from '../domain/door.js';
 
 const CHOICES = { paint: PAINTS, film: FILMS, handle: HANDLES };
 
@@ -27,10 +27,15 @@ export function createForm({ root, onChange }) {
       group(name).append(element('label', { className: 'swatch' }, element('input', { type: 'radio', name, value }), dab, label));
     }
   }
+  const prices = [];
+  for (const [value, price] of Object.entries(MODELS)) {
+    const node = element('span', { className: 'side__price' });
+    if (price) prices.push([node, price]);
+    group('model').append(element('label', { className: 'side' }, element('input', { type: 'radio', name: 'model', value }), text(`model_${value}`), node));
+  }
   for (const value of OPENINGS) {
     group('opening').append(element('label', { className: 'side' }, element('input', { type: 'radio', name: 'opening', value }), text(`opening_${value}`)));
   }
-  const prices = [];
   for (const [value, price] of Object.entries(EXTRAS)) {
     const node = element('span', { className: 'extra__price' });
     prices.push([node, price]);

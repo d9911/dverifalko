@@ -2,7 +2,7 @@
   width: 100%;
 }
 
-.order h2 {
+.workshop .order h2 {
   margin-bottom: 0.6rem;
   font-family: var(--display);
   font-size: 1.5rem;
@@ -31,7 +31,7 @@
 .order__total {
   align-items: baseline;
   margin-top: 0.35rem;
-  border-top: 2px solid var(--ink);
+  border-top: 1.5px solid var(--control-line);
   font-size: 1.25rem;
   font-weight: 700;
 }

@@ -4,14 +4,16 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Тук-тук: конструктор дверей</title>
-    <meta name="description" content="Соберите дверь: цвет, размер, ручка и аксессуары. Посмотрите на неё снаружи и изнутри, узнайте цену и поделитесь ссылкой." />
+    <meta name="description" content="Соберите дверь: цвет, размер, ручка и аксессуары. Посмотрите на неё снаружи и изнутри, узнайте цену и скачайте PDF." />
     <link rel="stylesheet" href="src/fonts/fonts.css" />
     <link rel="stylesheet" href="src/app/styles/tokens.css" />
     <link rel="stylesheet" href="src/app/styles/base.css" />
     <link rel="stylesheet" href="src/app/styles/layout.css" />
     <link rel="stylesheet" href="src/features/door-scene/scene.css" />
     <link rel="stylesheet" href="src/features/configurator/ui/form.css" />
+    <link rel="stylesheet" href="src/features/guests/guests.css" />
     <link rel="stylesheet" href="src/features/order/order.css" />
+    <link rel="stylesheet" href="src/features/saved/saved.css" />
     <script type="module" src="src/app/main.js"></script>
     <meta name="theme-color" content="#2b8f8a" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
@@ -78,10 +80,20 @@
         <noscript><p data-i18n="noscript">Для конструктора нужен JavaScript.</p></noscript>
         <button class="button" id="surprise" type="button" data-i18n="surprise">Случайная дверь</button>
 
+        <section class="guests" aria-labelledby="guests-title">
+          <h2 id="guests-title"><span data-i18n="guests">Кто живёт за дверью</span> <span class="chosen" data-guests-count></span></h2>
+          <ul class="guests__list" data-guests></ul>
+          <p class="guests__status" data-guests-status role="status"></p>
+        </section>
+
         <form id="door-form" tabindex="-1">
           <fieldset>
             <legend><span data-i18n="film">Цвет полотна</span> <span class="chosen" data-chosen="film"></span></legend>
             <div class="swatches" data-group="film"></div>
+          </fieldset>
+          <fieldset>
+            <legend data-i18n="model">Вид полотна</legend>
+            <div class="sides" data-group="model"></div>
           </fieldset>
           <fieldset>
             <legend><span data-i18n="paint">Цвет рамы</span> <span class="chosen" data-chosen="paint"></span></legend>
@@ -121,12 +133,21 @@
           <p class="order__total"><span data-i18n="total">Итого</span> <strong data-total></strong></p>
           <p class="order__note" data-i18n="demo_note">Цены учебные, это не предложение магазина.</p>
           <div class="order__actions">
-            <a class="button button--main" data-telegram target="_blank" rel="noopener" data-i18n="send_telegram">Отправить в Telegram</a>
+            <button class="button button--main" type="button" data-pdf data-i18n="download_pdf">Скачать PDF</button>
+            <button class="button" type="button" data-share-pdf data-i18n="share_pdf" hidden>Отправить PDF</button>
+            <a class="button" data-telegram target="_blank" rel="noopener" data-i18n="send_telegram">Отправить ссылку в Telegram</a>
             <button class="button" type="button" data-copy-order data-i18n="copy_order">Скопировать описание</button>
             <button class="button" type="button" data-copy-link data-i18n="copy_link">Скопировать ссылку</button>
             <button class="button" type="button" data-print data-i18n="print">Распечатать</button>
           </div>
           <p class="order__status" data-order-status role="status"></p>
+        </section>
+
+        <section class="saved" aria-labelledby="saved-title">
+          <h2 id="saved-title" data-i18n="saved">Сохранённые двери</h2>
+          <p class="saved__empty" data-saved-empty data-i18n="saved_empty">Здесь появятся двери, которые вы сохраните, скачаете в PDF или отправите.</p>
+          <ul class="saved__list" data-saved></ul>
+          <button class="button" type="button" data-save-door data-i18n="save_door">Сохранить эту дверь</button>
         </section>
       </div>
     </main>

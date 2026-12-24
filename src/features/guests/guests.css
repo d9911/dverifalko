@@ -1,0 +1,35 @@
+.guests__list {
+  display: grid;
+  max-width: 24rem;
+  margin-top: 0.6rem;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 0.5rem;
+}
+
+.guests__list li {
+  padding: 5px 5px 0;
+  border-radius: 14px 14px 5px 5px;
+  background: color-mix(in srgb, var(--room) 45%, var(--surface));
+  transition: background-color 0.6s;
+}
+
+.guests__list li.is-last {
+  background: var(--room);
+  box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--ink);
+}
+
+.guests__list svg {
+  display: block;
+  width: 100%;
+}
+
+.guests__list li:not(.is-met) svg {
+  filter: brightness(0);
+  opacity: 0.3;
+}
+
+.guests__status {
+  min-height: 1.5rem;
+  margin-top: 0.5rem;
+  color: var(--muted);
+}

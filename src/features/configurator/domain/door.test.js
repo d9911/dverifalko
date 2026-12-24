@@ -19,13 +19,19 @@ test('the parts of the price add up to the total for every size', () => {
   }
 });
 
+test('the model adds its price, the dealer price is 85% of the total', () => {
+  const price = calculatePrice({ ...DEFAULT_DOOR, model: 'glass' });
+  assert.equal(price.total, 5506 + 2500);
+  assert.equal(price.dealer, Math.round(8006 * 0.85));
+});
+
 test('the handle is mirrored in the room', () => {
   assert.deepEqual([handleSide('left', false), handleSide('left', true)], ['left', 'right']);
   assert.deepEqual([handleSide('right', false), handleSide('right', true)], ['right', 'left']);
 });
 
 test('a door survives the trip through a link', () => {
-  const door = normalizeDoor({ paint: 'blue', film: 'gold', handle: 'brass', width: 90, height: 210, opening: 'right', extras: ['hinges', 'lock'] });
+  const door = normalizeDoor({ paint: 'blue', film: 'gold', model: 'planks', handle: 'brass', width: 90, height: 210, opening: 'right', extras: ['hinges', 'lock'] });
   assert.deepEqual(decodeDoor(`#${encodeDoor(door)}`), door);
 });
 
